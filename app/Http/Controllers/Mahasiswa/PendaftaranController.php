@@ -11,36 +11,51 @@ class PendaftaranController extends Controller
 {
     use ResolvesMahasiswa;
 
+    // Membuat periode otomatis berdasarkan tahun sekarang
+    private function periodeAktif()
+    {
+        $tahun = now()->year;
+
+        return $tahun . '/' . ($tahun + 1);
+    }
+
     public function index(Request $request)
     {
         $mhs = $this->mhs($request);
 
-        $daftar = PendaftaranMagang::where('id_mahasiswa', $mhs->id_mahasiswa)
-            ->latest('tanggal_daftar')->get();
+        $daftar = PendaftaranMagang::where(
+            'id_mahasiswa',
+            $mhs->id_mahasiswa
+        )->latest('tanggal_daftar')->get();
 
-        return view('mahasiswa.pendaftaran', compact('mhs', 'daftar'));
+        $periodeAktif = $this->periodeAktif();
+
+        return view('mahasiswa.pendaftaran', compact(
+            'mhs',
+            'daftar',
+            'periodeAktif'
+        ));
     }
 
     public function store(Request $request)
     {
         $mhs = $this->mhs($request);
 
-        $data = $request->validate([
-            'periode_magang' => ['required', 'string', 'max:30'],
-        ], [
-            'periode_magang.required' => 'Periode magang wajib diisi.',
-            'periode_magang.max'      => 'Periode magang maksimal 30 karakter.',
-        ]);
+        // Periode otomatis mengikuti tahun sekarang
+        $periode = $this->periodeAktif();
 
-        $periode = trim($data['periode_magang']);
-
-        // 1 mahasiswa hanya boleh mendaftar 1x per periode
-        $sudahAda = PendaftaranMagang::where('id_mahasiswa', $mhs->id_mahasiswa)
-            ->where('periode_magang', $periode)->exists();
+        // Memeriksa pendaftaran ganda
+        $sudahAda = PendaftaranMagang::where(
+            'id_mahasiswa',
+            $mhs->id_mahasiswa
+        )->where('periode_magang', $periode)->exists();
 
         if ($sudahAda) {
             return back()->withInput()
-                ->withErrors(['periode_magang' => 'Anda sudah mendaftar pada periode tersebut.']);
+                ->withErrors([
+                    'periode_magang' =>
+                    'Anda sudah mendaftar pada periode tersebut.'
+                ]);
         }
 
         PendaftaranMagang::create([
