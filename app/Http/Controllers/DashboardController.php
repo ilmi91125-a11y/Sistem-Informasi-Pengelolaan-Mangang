@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Bimbingan;
 use App\Models\Dosen;
+use App\Models\KonfirmasiMagang;
 use App\Models\LaporanMagang;
 use App\Models\Mahasiswa;
 use App\Models\Notifikasi;
@@ -21,6 +22,7 @@ class DashboardController extends Controller
         return match ($request->user()->role) {
             'Mahasiswa' => redirect()->route('mahasiswa.dashboard'),
             'Dosen'     => redirect()->route('dashboard.dosen'),
+            'Kaprodi'   => redirect()->route('dashboard.kaprodi'),
             default     => redirect()->route('dashboard.admin'),
         };
     }
@@ -123,6 +125,33 @@ class DashboardController extends Controller
         ));
     }
 
+    public function kaprodi(Request $request)
+    {
+        $user    = $request->user();
+        $kaprodi = $user->kaprodi;
+        $prodi   = $kaprodi?->program_studi;
+
+        $pengajuanMenunggu = $prodi ? PengajuanTempat::where('status_pengajuan', 'Menunggu Kaprodi')
+            ->whereHas('pendaftaran.mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
+
+        $konfirmasiMenunggu = $prodi ? KonfirmasiMagang::where('status_konfirmasi', 'Diunggah')
+            ->whereHas('pengajuan.pendaftaran.mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
+
+        $totalMahasiswa = $prodi ? Mahasiswa::where('program_studi', $prodi)->count() : 0;
+
+        $sedangMagang = $prodi ? PenempatanMagang::where('status_magang', 'Berjalan')
+            ->whereHas('mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
+
+        $notifikasi = Notifikasi::where('id_pengguna', $user->id_pengguna)
+            ->latest('created_at')->take(6)->get();
+        $this->tandaiDibaca($notifikasi);
+
+        return view('dashboard.kaprodi', compact(
+            'user', 'kaprodi', 'pengajuanMenunggu', 'konfirmasiMenunggu',
+            'totalMahasiswa', 'sedangMagang', 'notifikasi'
+        ));
+    }
+
     /**
      * Tandai notifikasi yang ditampilkan sebagai dibaca, kecuali yang punya halaman tujuan
      * (itu ditandai saat halaman tujuannya dibuka). Badge "Baru" tetap tampil pada render ini.
@@ -132,7 +161,8 @@ class DashboardController extends Controller
         $adaTujuan = ['Hasil Verifikasi', 'Pengajuan Baru', 'Pengajuan Direvisi',
                       'Status Surat', 'Permohonan Surat', 'Surat Dilengkapi',
                       'Bimbingan Baru', 'Tanggapan Bimbingan',
-                      'Laporan Baru', 'Hasil Laporan', 'Nilai Magang'];
+                      'Laporan Baru', 'Hasil Laporan', 'Nilai Magang',
+                      'Menunggu Kaprodi', 'Konfirmasi Baru', 'Hasil Konfirmasi'];
 
         $ids = $notifikasi->where('sudah_dibaca', false)
             ->reject(fn ($n) => in_array($n->jenis_notifikasi, $adaTujuan, true))

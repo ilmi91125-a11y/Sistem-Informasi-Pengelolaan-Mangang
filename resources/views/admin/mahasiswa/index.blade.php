@@ -24,7 +24,7 @@
         @else
             <div style="overflow-x:auto">
             <table>
-                <tr><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Angkatan</th><th>Dosen PA</th><th>Magang</th><th>Akun</th><th></th></tr>
+                <tr><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Angkatan</th><th>Dosen PA</th><th>Kerja Praktik</th><th>Akun</th><th></th></tr>
                 @foreach ($daftar as $m)
                     @php $penempatan = $m->penempatan->sortByDesc('created_at')->first(); @endphp
                     <tr>

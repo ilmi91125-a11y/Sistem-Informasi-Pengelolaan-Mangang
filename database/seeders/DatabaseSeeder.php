@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Dosen;
+use App\Models\Kaprodi;
 use App\Models\KetentuanMagang;
 use App\Models\Mahasiswa;
 use App\Models\Pengguna;
@@ -28,6 +29,15 @@ class DatabaseSeeder extends Seeder
             'nidn' => '0000000001', 'bidang_keahlian' => 'Sistem Informasi',
         ]);
 
+        $uKaprodi = Pengguna::create([
+            'email' => 'kaprodi@magang.test', 'password' => 'password',
+            'nama_lengkap' => 'Kaprodi Sistem Informasi', 'role' => 'Kaprodi',
+        ]);
+        Kaprodi::create([
+            'id_pengguna' => $uKaprodi->id_pengguna,
+            'program_studi' => 'Sistem Informasi',
+        ]);
+
         $uMhs = Pengguna::create([
             'email' => 'mahasiswa@magang.test', 'password' => 'password',
             'nama_lengkap' => 'Muhammad Wafa Arifin', 'role' => 'Mahasiswa',
@@ -42,14 +52,14 @@ class DatabaseSeeder extends Seeder
             'alamat' => 'Jl. Contoh No. 1, Padang',
             'bidang_usaha' => 'Teknologi Informasi',
             'kontak' => 'hrd@contoh.test',
-            'deskripsi' => 'Magang pengembangan aplikasi web.',
+            'deskripsi' => 'Kerja Praktik pengembangan aplikasi web.',
             'sumber_data' => 'Admin',
         ]);
 
         KetentuanMagang::create([
             'id_pengguna' => $admin->id_pengguna,
-            'judul' => 'Ketentuan Umum Magang',
-            'isi_ketentuan' => 'Mahasiswa mencari tempat magang secara mandiri dan mengajukannya melalui sistem untuk diverifikasi dosen PA.',
+            'judul' => 'Ketentuan Umum Kerja Praktik',
+            'isi_ketentuan' => 'Mahasiswa mencari tempat kerja praktik secara mandiri dan mengajukannya melalui sistem untuk diverifikasi dosen PA.',
         ]);
     }
 }

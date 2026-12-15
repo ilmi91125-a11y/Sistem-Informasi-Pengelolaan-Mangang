@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Dosen;
+use App\Models\Kaprodi;
 use App\Models\Mahasiswa;
 use App\Models\Pengguna;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ use Illuminate\Validation\Rule;
 
 class PenggunaController extends Controller
 {
-    private const ROLE = ['Mahasiswa', 'Dosen', 'Admin'];
+    private const ROLE = ['Mahasiswa', 'Dosen', 'Kaprodi', 'Admin'];
 
     public function index(Request $request)
     {
@@ -38,6 +39,7 @@ class PenggunaController extends Controller
         return view('admin.pengguna.form', [
             'u' => null,
             'dosenList' => $this->dosenList(),
+            'prodiList' => $this->prodiList(),
         ]);
     }
 
@@ -66,14 +68,14 @@ class PenggunaController extends Controller
 
     public function edit(string $id)
     {
-        $u = Pengguna::with(['dosen', 'mahasiswa'])->findOrFail($id);
+        $u = Pengguna::with(['dosen', 'mahasiswa', 'kaprodi'])->findOrFail($id);
 
-        return view('admin.pengguna.form', ['u' => $u, 'dosenList' => $this->dosenList()]);
+        return view('admin.pengguna.form', ['u' => $u, 'dosenList' => $this->dosenList(), 'prodiList' => $this->prodiList()]);
     }
 
     public function update(Request $request, string $id)
     {
-        $u = Pengguna::with(['dosen', 'mahasiswa'])->findOrFail($id);
+        $u = Pengguna::with(['dosen', 'mahasiswa', 'kaprodi'])->findOrFail($id);
         $role = $u->role;                                   // role tidak dapat diubah
 
         [$aturan, $pesan] = $this->aturan($role, $u);
@@ -141,6 +143,12 @@ class PenggunaController extends Controller
             $aturan['bidang_keahlian'] = ['nullable', 'string', 'max:100'];
         }
 
+        if ($role === 'Kaprodi') {
+            $aturan['nidn'] = ['nullable', 'string', 'max:20',
+                Rule::unique('kaprodi', 'nidn')->ignore($u?->kaprodi?->id_kaprodi, 'id_kaprodi')];
+            $aturan['program_studi'] = ['required', 'string', 'max:50'];
+        }
+
         if ($role === 'Mahasiswa') {
             $aturan['nim'] = ['required', 'string', 'max:15',
                 Rule::unique('mahasiswa', 'nim')->ignore($u?->mahasiswa?->id_mahasiswa, 'id_mahasiswa')];
@@ -173,6 +181,11 @@ class PenggunaController extends Controller
                 'nidn'            => $data['nidn'],
                 'bidang_keahlian' => $data['bidang_keahlian'] ?? null,
             ]);
+        } elseif ($role === 'Kaprodi') {
+            Kaprodi::updateOrCreate(['id_pengguna' => $user->id_pengguna], [
+                'nidn'          => $data['nidn'] ?? null,
+                'program_studi' => $data['program_studi'],
+            ]);
         } elseif ($role === 'Mahasiswa') {
             Mahasiswa::updateOrCreate(['id_pengguna' => $user->id_pengguna], [
                 'id_dosen_pa'   => $data['id_dosen_pa'],
@@ -181,6 +194,12 @@ class PenggunaController extends Controller
                 'angkatan'      => $data['angkatan'],
             ]);
         }
+    }
+
+    /** Program studi yang sudah dipakai mahasiswa (saran isian untuk Kaprodi). */
+    private function prodiList()
+    {
+        return Mahasiswa::query()->distinct()->orderBy('program_studi')->pluck('program_studi');
     }
 
     private function dosenList()

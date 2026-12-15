@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Penilaian')
-@section('judul', 'Penilaian Magang')
+@section('judul', 'Penilaian Kerja Praktik')
 @section('menu') @include('partials.menu_mahasiswa') @endsection
 
 @section('isi')
     @if (! $penempatan)
-        <div class="info">Anda belum memiliki penempatan magang.</div>
+        <div class="info">Anda belum memiliki penempatan kerja praktik.</div>
     @else
         <div class="panel">
             <h3>Penempatan</h3>
@@ -32,7 +32,7 @@
                 @endif
             </div>
         @else
-            <div class="info">Nilai magang Anda belum tersedia. Anda akan mendapat notifikasi setelah dosen pembimbing memasukkan nilai.</div>
+            <div class="info">Nilai kerja praktik Anda belum tersedia. Anda akan mendapat notifikasi setelah dosen pembimbing memasukkan nilai.</div>
         @endif
     @endif
 @endsection

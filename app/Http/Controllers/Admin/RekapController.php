@@ -30,13 +30,13 @@ class RekapController extends Controller
     public function ekspor(Request $request)
     {
         [$daftar] = $this->ambil($request);
-        $nama = 'rekapitulasi-magang-' . now()->format('Ymd-His') . '.csv';
+        $nama = 'rekapitulasi-kerja-praktik-' . now()->format('Ymd-His') . '.csv';
 
         return response()->streamDownload(function () use ($daftar) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['NIM', 'Nama', 'Program Studi', 'Angkatan', 'Tempat Magang', 'Mulai', 'Selesai',
-                           'Dosen Pembimbing', 'Status Magang', 'Jumlah Bimbingan', 'Status Laporan',
+            fputcsv($out, ['NIM', 'Nama', 'Program Studi', 'Angkatan', 'Tempat Kerja Praktik', 'Mulai', 'Selesai',
+                           'Dosen Pembimbing', 'Status Kerja Praktik', 'Jumlah Bimbingan', 'Status Laporan',
                            'Nilai Dosen', 'Nilai Instansi', 'Nilai Akhir'], ';');
 
             foreach ($daftar as $p) {

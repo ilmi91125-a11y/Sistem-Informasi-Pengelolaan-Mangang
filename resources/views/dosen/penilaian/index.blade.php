@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Penilaian')
-@section('judul', 'Penilaian Magang')
+@section('judul', 'Penilaian Kerja Praktik')
 @section('menu') @include('partials.menu_dosen') @endsection
 
 @section('isi')
@@ -11,7 +11,7 @@
         @else
             <div style="overflow-x:auto">
             <table>
-                <tr><th>Mahasiswa</th><th>NIM</th><th>Tempat</th><th>Magang</th><th>Laporan</th><th>Nilai Akhir</th><th></th></tr>
+                <tr><th>Mahasiswa</th><th>NIM</th><th>Tempat</th><th>Kerja Praktik</th><th>Laporan</th><th>Nilai Akhir</th><th></th></tr>
                 @foreach ($daftar as $p)
                     @php
                         $laporan = $p->laporan->sortByDesc('tanggal_unggah')->first();

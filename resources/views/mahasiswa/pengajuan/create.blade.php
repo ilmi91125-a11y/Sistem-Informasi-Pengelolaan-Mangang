@@ -1,13 +1,13 @@
 @extends('layouts.app')
-@section('title', 'Ajukan Tempat Magang')
-@section('judul', 'Ajukan Tempat Magang')
+@section('title', 'Ajukan Tempat Kerja Praktik')
+@section('judul', 'Ajukan Tempat Kerja Praktik')
 @section('menu') @include('partials.menu_mahasiswa') @endsection
 
 @section('isi')
     @if ($pendaftaranTersedia->isEmpty())
         <div class="info">
             Tidak ada pendaftaran yang bisa diajukan. Anda perlu
-            <a href="{{ route('mahasiswa.pendaftaran') }}">mendaftar magang</a> terlebih dahulu,
+            <a href="{{ route('mahasiswa.pendaftaran') }}">mendaftar kerja praktik</a> terlebih dahulu,
             atau pendaftaran Anda sudah memiliki pengajuan yang masih aktif.
         </div>
     @else
@@ -28,7 +28,7 @@
         </div>
 
         <div class="panel">
-            <h3>2. Tempat Magang</h3>
+            <h3>2. Tempat Kerja Praktik</h3>
             @php $mode = old('tempat_mode', 'pilih'); @endphp
             <div class="opsi">
                 <label><input type="radio" name="tempat_mode" value="pilih" @checked($mode === 'pilih') onchange="ubahMode()"> Pilih dari daftar</label>
@@ -74,7 +74,7 @@
         </div>
 
         <div class="panel">
-            <h3>3. Rencana Magang</h3>
+            <h3>3. Rencana Kerja Praktik</h3>
             <div class="grup">
                 <label for="rencana_kegiatan">Rencana Kegiatan</label>
                 <textarea class="input" id="rencana_kegiatan" name="rencana_kegiatan" required>{{ old('rencana_kegiatan') }}</textarea>

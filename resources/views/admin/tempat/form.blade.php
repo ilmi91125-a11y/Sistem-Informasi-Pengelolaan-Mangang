@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'Tempat Magang')
-@section('judul', $t ? 'Ubah Tempat Magang' : 'Tambah Tempat Magang')
+@section('title', 'Tempat Kerja Praktik')
+@section('judul', $t ? 'Ubah Tempat Kerja Praktik' : 'Tambah Tempat Kerja Praktik')
 @section('menu') @include('partials.menu_admin') @endsection
 
 @section('isi')

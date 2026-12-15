@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Pengajuan Lokasi')
-@section('judul', 'Pengajuan Lokasi Magang')
+@section('judul', 'Pengajuan Lokasi Kerja Praktik')
 @section('menu') @include('partials.menu_mahasiswa') @endsection
 
 @section('isi')
@@ -9,7 +9,7 @@
     <div class="panel">
         <h3>Pengajuan Saya</h3>
         @if ($daftar->isEmpty())
-            <div class="kosong">Belum ada pengajuan. Daftar magang dulu, lalu ajukan tempat.</div>
+            <div class="kosong">Belum ada pengajuan. Daftar kerja praktik dulu, lalu ajukan tempat.</div>
         @else
             <table>
                 <tr><th>Tempat</th><th>Periode</th><th>Tanggal Pengajuan</th><th>Status</th><th></th></tr>

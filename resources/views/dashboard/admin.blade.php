@@ -51,7 +51,7 @@
         @else
             <div style="overflow-x:auto">
             <table>
-                <tr><th>Nama</th><th>NIM</th><th>Tempat Magang</th><th>Status</th></tr>
+                <tr><th>Nama</th><th>NIM</th><th>Tempat Kerja Praktik</th><th>Status</th></tr>
                 @foreach ($pengajuanTerbaru as $p)
                     <tr>
                         <td>{{ $p->pendaftaran?->mahasiswa?->pengguna?->nama_lengkap }}</td>

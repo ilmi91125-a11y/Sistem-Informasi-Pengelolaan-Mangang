@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Ketentuan Magang')
+@section('title', 'Ketentuan Kerja Praktik')
 @section('judul', $k ? 'Ubah Ketentuan' : 'Tambah Ketentuan')
 @section('menu') @include('partials.menu_admin') @endsection
 

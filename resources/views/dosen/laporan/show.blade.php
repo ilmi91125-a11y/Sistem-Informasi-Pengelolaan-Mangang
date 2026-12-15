@@ -10,7 +10,7 @@
         <h3>Laporan</h3>
         <table class="rincian">
             <tr><th>Mahasiswa</th><td>{{ $mhs?->pengguna?->nama_lengkap }} ({{ $mhs?->nim }})</td></tr>
-            <tr><th>Tempat Magang</th><td>{{ $laporan->penempatan?->tempat?->nama_instansi }}</td></tr>
+            <tr><th>Tempat Kerja Praktik</th><td>{{ $laporan->penempatan?->tempat?->nama_instansi }}</td></tr>
             <tr><th>Judul</th><td>{{ $laporan->judul_laporan }}</td></tr>
             <tr><th>Diunggah</th><td>{{ $laporan->tanggal_unggah?->format('d/m/Y H:i') }}</td></tr>
             <tr><th>Status</th><td>@include('partials.badge', ['status' => $laporan->status_laporan])</td></tr>

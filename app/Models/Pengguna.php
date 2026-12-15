@@ -47,4 +47,16 @@ class Pengguna extends Authenticatable
     {
         return $this->hasMany(Notifikasi::class, 'id_pengguna');
     }
+
+    public function kaprodi()
+    {
+        return $this->hasOne(Kaprodi::class, 'id_pengguna');
+    }
+
+    /** Akun Kaprodi aktif untuk program studi tertentu (penerima notifikasi). */
+    public static function kaprodiUntuk(?string $prodi)
+    {
+        return static::where('role', 'Kaprodi')->where('status_aktif', true)
+            ->whereHas('kaprodi', fn ($q) => $q->where('program_studi', $prodi))->get();
+    }
 }

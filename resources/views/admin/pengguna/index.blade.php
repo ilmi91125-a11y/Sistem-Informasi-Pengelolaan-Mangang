@@ -6,7 +6,7 @@
 @section('isi')
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
         <a class="btn btn-kecil {{ $role === 'semua' ? '' : 'btn-abu' }}" href="{{ route('admin.pengguna.index', ['q' => $q]) }}">Semua ({{ $jumlah->sum() }})</a>
-        @foreach (['Mahasiswa', 'Dosen', 'Admin'] as $r)
+        @foreach (['Mahasiswa', 'Dosen', 'Kaprodi', 'Admin'] as $r)
             <a class="btn btn-kecil {{ $role === $r ? '' : 'btn-abu' }}"
                href="{{ route('admin.pengguna.index', ['role' => $r, 'q' => $q]) }}">{{ $r }} ({{ $jumlah[$r] ?? 0 }})</a>
         @endforeach

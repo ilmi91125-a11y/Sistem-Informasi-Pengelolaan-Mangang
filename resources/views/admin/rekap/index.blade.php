@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Rekapitulasi')
-@section('judul', 'Rekapitulasi Magang')
+@section('judul', 'Rekapitulasi Kerja Praktik')
 @section('menu') @include('partials.menu_admin') @endsection
 
 @section('isi')

@@ -25,7 +25,7 @@
             <div class="angka">{{ $pengajuanMenunggu }}</div>
         </div>
         <div class="kartu k-biru">
-            <div class="label">Mahasiswa Bimbingan Magang</div>
+            <div class="label">Mahasiswa Bimbingan Kerja Praktik</div>
             <div class="angka">{{ $mahasiswaBimbingan }}</div>
         </div>
         <div class="kartu k-oranye">
@@ -48,7 +48,7 @@
             <div class="kosong">Belum ada pengajuan dari mahasiswa PA Anda.</div>
         @else
             <table>
-                <tr><th>Nama</th><th>NIM</th><th>Tempat Magang</th><th>Status</th><th></th></tr>
+                <tr><th>Nama</th><th>NIM</th><th>Tempat Kerja Praktik</th><th>Status</th><th></th></tr>
                 @foreach ($pengajuanTerbaru as $p)
                     <tr>
                         <td>{{ $p->pendaftaran?->mahasiswa?->pengguna?->nama_lengkap }}</td>

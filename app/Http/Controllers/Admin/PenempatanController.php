@@ -24,7 +24,6 @@ class PenempatanController extends Controller
     {
         return view('admin.penempatan.create', [
             'kandidat' => $this->kandidat(),
-            'dosenList' => $this->dosenList(),
         ]);
     }
 
@@ -34,13 +33,11 @@ class PenempatanController extends Controller
             'id_pengajuan'        => ['required', 'string'],
             'tanggal_mulai'       => ['required', 'date'],
             'tanggal_selesai'     => ['required', 'date', 'after:tanggal_mulai'],
-            'id_dosen_pembimbing' => ['nullable', 'string', 'exists:dosen,id_dosen'],
         ], [
             'id_pengajuan.required'    => 'Pilih pengajuan yang disetujui.',
             'tanggal_mulai.required'   => 'Tanggal mulai wajib diisi.',
             'tanggal_selesai.required' => 'Tanggal selesai wajib diisi.',
             'tanggal_selesai.after'    => 'Tanggal selesai harus setelah tanggal mulai.',
-            'id_dosen_pembimbing.exists' => 'Dosen pembimbing tidak valid.',
         ]);
 
         $pengajuan = $this->kandidat()->firstWhere('id_pengajuan', $data['id_pengajuan']);
@@ -50,7 +47,7 @@ class PenempatanController extends Controller
 
         if (! $pengajuan->tempat?->status_aktif) {
             return back()->withInput()->withErrors([
-                'id_pengajuan' => 'Tempat magang ini belum aktif. Validasi/aktifkan dulu di menu Tempat Magang.',
+                'id_pengajuan' => 'Tempat kerja praktik ini belum aktif. Validasi/aktifkan dulu di menu Tempat Kerja Praktik.',
             ]);
         }
 
@@ -59,7 +56,7 @@ class PenempatanController extends Controller
         $penempatan = PenempatanMagang::create([
             'id_mahasiswa'        => $mhs->id_mahasiswa,
             'id_tempat'           => $pengajuan->id_tempat,
-            'id_dosen_pembimbing' => $data['id_dosen_pembimbing'] ?? null,
+            'id_dosen_pembimbing' => $pengajuan->konfirmasi->firstWhere('status_konfirmasi', 'Diterima')?->id_dosen_pembimbing,
             'tanggal_mulai'       => $data['tanggal_mulai'],
             'tanggal_selesai'     => $data['tanggal_selesai'],
             'status_magang'       => 'Berjalan',
@@ -69,7 +66,7 @@ class PenempatanController extends Controller
         Notifikasi::create([
             'id_pengguna'      => $mhs->id_pengguna,
             'jenis_notifikasi' => 'Penempatan',
-            'judul'            => 'Penempatan magang ditetapkan',
+            'judul'            => 'Penempatan kerja praktik ditetapkan',
             'pesan'            => "Anda ditempatkan di {$instansi} pada {$data['tanggal_mulai']} s.d. {$data['tanggal_selesai']}.",
             'id_referensi'     => $penempatan->id_penempatan,
         ]);
@@ -82,7 +79,9 @@ class PenempatanController extends Controller
     {
         $p = PenempatanMagang::with(['mahasiswa.pengguna', 'tempat'])->findOrFail($id);
 
-        return view('admin.penempatan.edit', ['p' => $p, 'dosenList' => $this->dosenList()]);
+        $p->load('dosenPembimbing.pengguna');
+
+        return view('admin.penempatan.edit', ['p' => $p]);
     }
 
     public function update(Request $request, string $id)
@@ -90,37 +89,15 @@ class PenempatanController extends Controller
         $p = PenempatanMagang::with(['mahasiswa.pengguna', 'tempat'])->findOrFail($id);
 
         $data = $request->validate([
-            'tanggal_mulai'       => ['required', 'date'],
-            'tanggal_selesai'     => ['required', 'date', 'after:tanggal_mulai'],
-            'id_dosen_pembimbing' => ['nullable', 'string', 'exists:dosen,id_dosen'],
-            'status_magang'       => ['required', Rule::in(['Berjalan', 'Selesai'])],
+            'tanggal_mulai'   => ['required', 'date'],
+            'tanggal_selesai' => ['required', 'date', 'after:tanggal_mulai'],
+            'status_magang'   => ['required', Rule::in(['Berjalan', 'Selesai'])],
         ], [
-            'tanggal_selesai.after'      => 'Tanggal selesai harus setelah tanggal mulai.',
-            'id_dosen_pembimbing.exists' => 'Dosen pembimbing tidak valid.',
+            'tanggal_selesai.after' => 'Tanggal selesai harus setelah tanggal mulai.',
         ]);
 
-        $dosenBaru = $data['id_dosen_pembimbing'] ?? null;
-        $berubah = $dosenBaru && $dosenBaru !== $p->id_dosen_pembimbing;
-
-        $p->update([
-            'tanggal_mulai'       => $data['tanggal_mulai'],
-            'tanggal_selesai'     => $data['tanggal_selesai'],
-            'id_dosen_pembimbing' => $dosenBaru,
-            'status_magang'       => $data['status_magang'],
-        ]);
-
-        if ($berubah) {
-            $p->load('dosenPembimbing.pengguna');
-            $this->kabarkanPembimbing($p, $p->mahasiswa, $p->tempat?->nama_instansi);
-
-            Notifikasi::create([
-                'id_pengguna'      => $p->mahasiswa->id_pengguna,
-                'jenis_notifikasi' => 'Penempatan',
-                'judul'            => 'Dosen pembimbing ditetapkan',
-                'pesan'            => 'Dosen pembimbing magang Anda: ' . $p->dosenPembimbing?->pengguna?->nama_lengkap . '.',
-                'id_referensi'     => $p->id_penempatan,
-            ]);
-        }
+        // Dosen pembimbing hanya dapat diubah oleh Kaprodi
+        $p->update($data);
 
         return redirect()->route('admin.penempatan.index')->with('sukses', 'Data penempatan diperbarui.');
     }
@@ -136,17 +113,12 @@ class PenempatanController extends Controller
         $sudah = PenempatanMagang::get(['id_mahasiswa', 'id_tempat'])
             ->mapWithKeys(fn ($p) => [$p->id_mahasiswa . '|' . $p->id_tempat => true]);
 
-        return PengajuanTempat::with(['pendaftaran.mahasiswa.pengguna', 'tempat'])
+        return PengajuanTempat::with(['pendaftaran.mahasiswa.pengguna', 'tempat', 'konfirmasi.dosenPembimbing.pengguna'])
             ->where('status_pengajuan', 'Disetujui')
+            ->whereHas('konfirmasi', fn ($q) => $q->where('status_konfirmasi', 'Diterima'))
             ->latest('tanggal_pengajuan')->get()
             ->reject(fn ($p) => $sudah->has($p->pendaftaran->id_mahasiswa . '|' . $p->id_tempat))
             ->values();
-    }
-
-    private function dosenList()
-    {
-        return Dosen::with('pengguna')->get()
-            ->sortBy(fn ($d) => $d->pengguna?->nama_lengkap)->values();
     }
 
     private function kabarkanPembimbing(PenempatanMagang $p, $mhs, ?string $instansi): void
@@ -161,7 +133,7 @@ class PenempatanController extends Controller
             'id_pengguna'      => $idPengguna,
             'jenis_notifikasi' => 'Penempatan Baru',
             'judul'            => 'Anda menjadi dosen pembimbing',
-            'pesan'            => 'Anda ditetapkan sebagai pembimbing magang ' . $mhs->pengguna->nama_lengkap
+            'pesan'            => 'Anda ditetapkan sebagai pembimbing kerja praktik ' . $mhs->pengguna->nama_lengkap
                                   . " ({$mhs->nim}) di {$instansi}.",
             'id_referensi'     => $p->id_penempatan,
         ]);

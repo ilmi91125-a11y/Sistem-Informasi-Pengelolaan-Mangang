@@ -1,15 +1,15 @@
 @extends('layouts.app')
 @section('title', 'Beri Nilai')
-@section('judul', 'Beri Nilai Magang')
+@section('judul', 'Beri Nilai Kerja Praktik')
 @section('menu') @include('partials.menu_dosen') @endsection
 
 @section('isi')
     <div class="panel">
         <table class="rincian">
             <tr><th>Mahasiswa</th><td>{{ $p->mahasiswa?->pengguna?->nama_lengkap }} ({{ $p->mahasiswa?->nim }})</td></tr>
-            <tr><th>Tempat Magang</th><td>{{ $p->tempat?->nama_instansi }}</td></tr>
+            <tr><th>Tempat Kerja Praktik</th><td>{{ $p->tempat?->nama_instansi }}</td></tr>
             <tr><th>Periode</th><td>{{ $p->tanggal_mulai?->format('d/m/Y') }} s.d. {{ $p->tanggal_selesai?->format('d/m/Y') }}</td></tr>
-            <tr><th>Status Magang</th><td>@include('partials.badge', ['status' => $p->status_magang])</td></tr>
+            <tr><th>Status Kerja Praktik</th><td>@include('partials.badge', ['status' => $p->status_magang])</td></tr>
         </table>
     </div>
 

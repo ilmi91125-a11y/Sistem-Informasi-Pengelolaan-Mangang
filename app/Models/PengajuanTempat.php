@@ -55,4 +55,14 @@ class PengajuanTempat extends Model
     {
         return $this->hasOne(SuratMagang::class, 'id_pengajuan');
     }
+
+    public function konfirmasi()
+    {
+        return $this->hasMany(KonfirmasiMagang::class, 'id_pengajuan');
+    }
+
+    public function verifikasiKaprodi()
+    {
+        return $this->hasMany(VerifikasiKaprodi::class, 'id_pengajuan');
+    }
 }

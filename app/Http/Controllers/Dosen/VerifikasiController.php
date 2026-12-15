@@ -17,7 +17,7 @@ class VerifikasiController extends Controller
 {
     use ResolvesDosen;
 
-    private const STATUS = ['Diajukan', 'Revisi', 'Disetujui', 'Ditolak'];
+    private const STATUS = ['Diajukan', 'Menunggu Kaprodi', 'Revisi', 'Disetujui', 'Ditolak'];
 
     public function index(Request $request)
     {
@@ -97,7 +97,9 @@ class VerifikasiController extends Controller
                 'tanggal_verifikasi' => now(),
             ]);
 
-            $terkini->update(['status_pengajuan' => $data['keputusan']]);
+            // Persetujuan Dosen PA meneruskan pengajuan ke Kaprodi; status final "Disetujui" diberikan Kaprodi
+            $statusBaru = $data['keputusan'] === 'Disetujui' ? 'Menunggu Kaprodi' : $data['keputusan'];
+            $terkini->update(['status_pengajuan' => $statusBaru]);
 
             $this->kabarkan($pengajuan, $data['keputusan'], $data['catatan'] ?? null);
 
@@ -130,7 +132,7 @@ class VerifikasiController extends Controller
         $instansi = $pengajuan->tempat?->nama_instansi;
 
         $kalimat = match ($keputusan) {
-            'Disetujui' => 'disetujui oleh dosen PA',
+            'Disetujui' => 'disetujui dosen PA dan diteruskan ke Kaprodi',
             'Ditolak'   => 'ditolak oleh dosen PA',
             default     => 'perlu direvisi',
         };
@@ -140,21 +142,20 @@ class VerifikasiController extends Controller
             'id_pengguna'      => $mhs->id_pengguna,
             'jenis_notifikasi' => 'Hasil Verifikasi',
             'judul'            => 'Pengajuan ' . $keputusan,
-            'pesan'            => "Pengajuan tempat magang Anda di {$instansi} {$kalimat}."
+            'pesan'            => "Pengajuan tempat kerja praktik Anda di {$instansi} {$kalimat}."
                                   . ($catatan ? " Catatan: {$catatan}" : ''),
             'id_referensi'     => $pengajuan->id_pengajuan,
         ]);
 
-        // Ke Tim Akademik, agar surat magang dapat diproses
+        // Ke Kaprodi program studi mahasiswa, agar pengajuan dapat di-ACC
         if ($keputusan === 'Disetujui') {
-            Pengguna::where('role', 'Admin')->where('status_aktif', true)->get()
-                ->each(fn ($admin) => Notifikasi::create([
-                    'id_pengguna'      => $admin->id_pengguna,
-                    'jenis_notifikasi' => 'Pengajuan Disetujui',
-                    'judul'            => 'Pengajuan disetujui dosen PA',
-                    'pesan'            => $mhs->pengguna->nama_lengkap . " ({$mhs->nim}) - {$instansi}. Surat magang dapat diproses.",
-                    'id_referensi'     => $pengajuan->id_pengajuan,
-                ]));
+            Pengguna::kaprodiUntuk($mhs->program_studi)->each(fn ($kaprodi) => Notifikasi::create([
+                'id_pengguna'      => $kaprodi->id_pengguna,
+                'jenis_notifikasi' => 'Menunggu Kaprodi',
+                'judul'            => 'Pengajuan menunggu persetujuan Kaprodi',
+                'pesan'            => $mhs->pengguna->nama_lengkap . " ({$mhs->nim}) - {$instansi}. Sudah disetujui dosen PA.",
+                'id_referensi'     => $pengajuan->id_pengajuan,
+            ]));
         }
     }
 }

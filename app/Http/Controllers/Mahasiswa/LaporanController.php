@@ -40,7 +40,7 @@ class LaporanController extends Controller
         $penempatan = $this->penempatan($mhs);
 
         if (! $penempatan) {
-            return back()->with('galat', 'Anda belum memiliki penempatan magang.');
+            return back()->with('galat', 'Anda belum memiliki penempatan kerja praktik.');
         }
 
         $tertahan = LaporanMagang::where('id_penempatan', $penempatan->id_penempatan)
@@ -74,7 +74,7 @@ class LaporanController extends Controller
             Notifikasi::create([
                 'id_pengguna'      => $dosenId,
                 'jenis_notifikasi' => 'Laporan Baru',
-                'judul'            => 'Laporan magang diunggah',
+                'judul'            => 'Laporan kerja praktik diunggah',
                 'pesan'            => $request->user()->nama_lengkap . " ({$mhs->nim}) mengunggah laporan: {$data['judul_laporan']}.",
                 'id_referensi'     => $laporan->id_laporan,
             ]);

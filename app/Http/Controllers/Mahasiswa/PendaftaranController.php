@@ -47,7 +47,7 @@ class PendaftaranController extends Controller
             ],
         ], [
             'periode_magang.required' =>
-                'Periode magang wajib diisi.',
+                'Periode kerja praktik wajib diisi.',
 
             'periode_magang.regex' =>
                 'Format periode harus seperti 2026/2027.',
@@ -74,7 +74,7 @@ class PendaftaranController extends Controller
         if ($tahunMulai < $tahunSekarang) {
             return back()->withInput()->withErrors([
                 'periode_magang' =>
-                    'Periode magang sudah lewat. Silakan pilih tahun sekarang atau tahun berikutnya.'
+                    'Periode kerja praktik sudah lewat. Silakan pilih tahun sekarang atau tahun berikutnya.'
             ]);
         }
 
@@ -82,25 +82,11 @@ class PendaftaranController extends Controller
         if ($tahunMulai > $tahunMaksimal) {
             return back()->withInput()->withErrors([
                 'periode_magang' =>
-                    'Periode magang maksimal hanya boleh 2 tahun ke depan.'
+                    'Periode kerja praktik maksimal hanya boleh 2 tahun ke depan.'
             ]);
         }
 
-        // Memeriksa apakah mahasiswa sudah mendaftar
-        // pada periode yang sama
-        $sudahAda = PendaftaranMagang::where(
-            'id_mahasiswa',
-            $mhs->id_mahasiswa
-        )
-        ->where('periode_magang', $periode)
-        ->exists();
 
-        if ($sudahAda) {
-            return back()->withInput()->withErrors([
-                'periode_magang' =>
-                    'Anda sudah mendaftar pada periode tersebut.'
-            ]);
-        }
 
         // Menyimpan pendaftaran ke database
         PendaftaranMagang::create([
@@ -113,7 +99,7 @@ class PendaftaranController extends Controller
         return redirect()->route('mahasiswa.pendaftaran')
             ->with(
                 'sukses',
-                'Pendaftaran magang berhasil. Silakan lanjut mengajukan tempat magang.'
+                'Pendaftaran kerja praktik berhasil. Silakan lanjut mengajukan tempat kerja praktik.'
             );
     }
 }

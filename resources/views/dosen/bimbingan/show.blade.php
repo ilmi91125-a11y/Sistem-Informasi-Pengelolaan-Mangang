@@ -10,7 +10,7 @@
         <h3>Catatan Mahasiswa</h3>
         <table class="rincian">
             <tr><th>Mahasiswa</th><td>{{ $mhs?->pengguna?->nama_lengkap }} ({{ $mhs?->nim }})</td></tr>
-            <tr><th>Tempat Magang</th><td>{{ $b->penempatan?->tempat?->nama_instansi }}</td></tr>
+            <tr><th>Tempat Kerja Praktik</th><td>{{ $b->penempatan?->tempat?->nama_instansi }}</td></tr>
             <tr><th>Tanggal</th><td>{{ $b->tanggal_bimbingan?->format('d/m/Y') }}</td></tr>
             <tr><th>Topik</th><td>{{ $b->topik }}</td></tr>
             <tr><th>Uraian Kegiatan</th><td style="white-space:pre-line">{{ $b->uraian_kegiatan }}</td></tr>

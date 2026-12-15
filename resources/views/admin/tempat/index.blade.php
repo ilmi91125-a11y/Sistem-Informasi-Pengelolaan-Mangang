@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'Tempat Magang')
-@section('judul', 'Tempat Magang')
+@section('title', 'Tempat Kerja Praktik')
+@section('judul', 'Tempat Kerja Praktik')
 @section('menu') @include('partials.menu_admin') @endsection
 
 @section('isi')

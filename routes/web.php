@@ -13,8 +13,12 @@ use App\Http\Controllers\Dosen\BimbinganController as DosenBimbinganController;
 use App\Http\Controllers\Dosen\LaporanController as DosenLaporanController;
 use App\Http\Controllers\Dosen\PenilaianController as DosenPenilaianController;
 use App\Http\Controllers\Dosen\VerifikasiController;
+use App\Http\Controllers\Kaprodi\KonfirmasiController as KaprodiKonfirmasiController;
+use App\Http\Controllers\Kaprodi\PembimbingController;
+use App\Http\Controllers\Kaprodi\PengajuanController as KaprodiPengajuanController;
 use App\Http\Controllers\Mahasiswa\BimbinganController;
 use App\Http\Controllers\Mahasiswa\InformasiController;
+use App\Http\Controllers\Mahasiswa\KonfirmasiController;
 use App\Http\Controllers\Mahasiswa\LaporanController;
 use App\Http\Controllers\Mahasiswa\PenilaianController;
 use App\Http\Controllers\Mahasiswa\PendaftaranController;
@@ -45,6 +49,24 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
         ->middleware(RoleMiddleware::class . ':Admin')->name('dashboard.admin');
+
+    // ---------------- KAPRODI ----------------
+    Route::get('/kaprodi/dashboard', [DashboardController::class, 'kaprodi'])
+        ->middleware(RoleMiddleware::class . ':Kaprodi')->name('dashboard.kaprodi');
+
+    Route::middleware(RoleMiddleware::class . ':Kaprodi')->prefix('kaprodi')->name('kaprodi.')->group(function () {
+        Route::get('/pengajuan', [KaprodiPengajuanController::class, 'index'])->name('pengajuan.index');
+        Route::get('/pengajuan/{id}', [KaprodiPengajuanController::class, 'show'])->name('pengajuan.show');
+        Route::post('/pengajuan/{id}', [KaprodiPengajuanController::class, 'putuskan'])->name('pengajuan.putuskan');
+
+        Route::get('/konfirmasi', [KaprodiKonfirmasiController::class, 'index'])->name('konfirmasi.index');
+        Route::get('/konfirmasi/{id}', [KaprodiKonfirmasiController::class, 'show'])->name('konfirmasi.show');
+        Route::post('/konfirmasi/{id}', [KaprodiKonfirmasiController::class, 'putuskan'])->name('konfirmasi.putuskan');
+
+        Route::get('/pembimbing', [PembimbingController::class, 'index'])->name('pembimbing.index');
+        Route::get('/pembimbing/{id}/ubah', [PembimbingController::class, 'edit'])->name('pembimbing.edit');
+        Route::put('/pembimbing/{id}', [PembimbingController::class, 'update'])->name('pembimbing.update');
+    });
 
     // ---------------- ADMIN ----------------
     Route::middleware(RoleMiddleware::class . ':Admin')->prefix('admin')->name('admin.')->group(function () {
@@ -128,6 +150,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/surat', [SuratController::class, 'index'])->name('surat.index');
         Route::post('/surat/{id}', [SuratController::class, 'store'])->name('surat.store');
         Route::post('/surat/{id}/lengkapi', [SuratController::class, 'lengkapi'])->name('surat.lengkapi');
+        Route::post('/surat/{id}/konfirmasi', [KonfirmasiController::class, 'store'])->name('konfirmasi.store');
+        Route::delete('/konfirmasi/{id}', [KonfirmasiController::class, 'destroy'])->name('konfirmasi.destroy');
 
         Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
         Route::get('/pengajuan/baru', [PengajuanController::class, 'create'])->name('pengajuan.create');

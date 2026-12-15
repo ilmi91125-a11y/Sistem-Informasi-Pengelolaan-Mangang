@@ -8,6 +8,7 @@
         $role = old('role', $u?->role ?? 'Mahasiswa');
         $dosen = $u?->dosen;
         $mhs = $u?->mahasiswa;
+        $kp = $u?->kaprodi;
     @endphp
 
     <form method="POST" action="{{ $u ? route('admin.pengguna.update', $u->id_pengguna) : route('admin.pengguna.store') }}">
@@ -23,7 +24,7 @@
                 <div class="grup">
                     <label for="role">Role</label>
                     <select class="input" id="role" name="role" onchange="ubahRole()">
-                        @foreach (['Mahasiswa', 'Dosen', 'Admin'] as $r)
+                        @foreach (['Mahasiswa', 'Dosen', 'Kaprodi', 'Admin'] as $r)
                             <option value="{{ $r }}" @selected($role === $r)>{{ $r }}</option>
                         @endforeach
                     </select>
@@ -78,6 +79,27 @@
             </div>
         </div>
 
+        <div class="panel" id="blok-Kaprodi">
+            <h3>Profil Kaprodi</h3>
+            <div class="baris">
+                <div class="grup">
+                    <label for="program_studi_kp">Program Studi yang Dipimpin</label>
+                    <input class="input" id="program_studi_kp" name="program_studi" maxlength="50" list="daftar-prodi"
+                           value="{{ old('program_studi', $kp?->program_studi) }}" placeholder="Contoh: Sistem Informasi">
+                    <datalist id="daftar-prodi">
+                        @foreach ($prodiList as $pr) <option value="{{ $pr }}"> @endforeach
+                    </datalist>
+                    @error('program_studi') <div class="galat-field">{{ $message }}</div> @enderror
+                    <small>Harus sama persis dengan program studi mahasiswa agar Kaprodi menerima pengajuan mereka.</small>
+                </div>
+                <div class="grup">
+                    <label for="nidn_kp">NIDN (opsional)</label>
+                    <input class="input" id="nidn_kp" name="nidn" maxlength="20" value="{{ old('nidn', $kp?->nidn) }}">
+                    @error('nidn') <div class="galat-field">{{ $message }}</div> @enderror
+                </div>
+            </div>
+        </div>
+
         <div class="panel" id="blok-Mahasiswa">
             <h3>Profil Mahasiswa</h3>
             <div class="baris">
@@ -121,6 +143,12 @@
             var r = ROLE_TETAP || (el ? el.value : 'Mahasiswa');
             document.getElementById('blok-Dosen').style.display = r === 'Dosen' ? 'block' : 'none';
             document.getElementById('blok-Mahasiswa').style.display = r === 'Mahasiswa' ? 'block' : 'none';
+            document.getElementById('blok-Kaprodi').style.display = r === 'Kaprodi' ? 'block' : 'none';
+            // hanya satu blok yang dikirim: nonaktifkan isian pada blok yang tersembunyi
+            ['blok-Dosen', 'blok-Mahasiswa', 'blok-Kaprodi'].forEach(function (id) {
+                var blok = document.getElementById(id);
+                blok.querySelectorAll('input, select').forEach(function (el) { el.disabled = blok.style.display === 'none'; });
+            });
         }
         ubahRole();
     </script>

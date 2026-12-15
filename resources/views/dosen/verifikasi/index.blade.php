@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Verifikasi Pengajuan')
-@section('judul', 'Verifikasi Pengajuan Tempat Magang')
+@section('judul', 'Verifikasi Pengajuan Tempat Kerja Praktik')
 @section('menu') @include('partials.menu_dosen') @endsection
 
 @section('isi')
@@ -20,7 +20,7 @@
         @else
             <div style="overflow-x:auto">
             <table>
-                <tr><th>Mahasiswa</th><th>NIM</th><th>Tempat Magang</th><th>Tanggal</th><th>Status</th><th></th></tr>
+                <tr><th>Mahasiswa</th><th>NIM</th><th>Tempat Kerja Praktik</th><th>Tanggal</th><th>Status</th><th></th></tr>
                 @foreach ($daftar as $p)
                     <tr>
                         <td>{{ $p->pendaftaran?->mahasiswa?->pengguna?->nama_lengkap }}</td>

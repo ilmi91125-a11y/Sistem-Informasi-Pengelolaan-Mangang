@@ -19,13 +19,13 @@ class SuratController extends Controller
     {
         $mhs = $this->mhs($request);
 
-        $daftar = PengajuanTempat::with(['tempat', 'pendaftaran', 'surat'])
+        $daftar = PengajuanTempat::with(['tempat', 'pendaftaran', 'surat', 'konfirmasi.dosenPembimbing.pengguna'])
             ->where('status_pengajuan', 'Disetujui')
             ->whereHas('pendaftaran', fn ($q) => $q->where('id_mahasiswa', $mhs->id_mahasiswa))
             ->latest('tanggal_pengajuan')->get();
 
         Notifikasi::where('id_pengguna', $request->user()->id_pengguna)
-            ->where('jenis_notifikasi', 'Status Surat')->update(['sudah_dibaca' => true]);
+            ->whereIn('jenis_notifikasi', ['Status Surat', 'Hasil Konfirmasi'])->update(['sudah_dibaca' => true]);
 
         return view('mahasiswa.surat.index', compact('daftar'));
     }
@@ -48,8 +48,8 @@ class SuratController extends Controller
             'status_surat' => 'Diproses',
         ]);
 
-        $this->kabarkanAdmin($surat->id_surat, 'Permohonan Surat', 'Permohonan surat magang baru',
-            $request->user()->nama_lengkap . " ({$mhs->nim}) meminta surat magang untuk " . $pengajuan->tempat?->nama_instansi . '.');
+        $this->kabarkanAdmin($surat->id_surat, 'Permohonan Surat', 'Permohonan surat kerja praktik baru',
+            $request->user()->nama_lengkap . " ({$mhs->nim}) meminta surat kerja praktik untuk " . $pengajuan->tempat?->nama_instansi . '.');
 
         return redirect()->route('mahasiswa.surat.index')->with('sukses', 'Permohonan surat dikirim ke Tim Akademik.');
     }
@@ -88,7 +88,7 @@ class SuratController extends Controller
         $surat->update(['status_surat' => 'Diproses']);
 
         $this->kabarkanAdmin($surat->id_surat, 'Surat Dilengkapi', 'Berkas surat telah dilengkapi',
-            $request->user()->nama_lengkap . " ({$mhs->nim}) telah melengkapi berkas untuk surat magang.");
+            $request->user()->nama_lengkap . " ({$mhs->nim}) telah melengkapi berkas untuk surat kerja praktik.");
 
         return redirect()->route('mahasiswa.surat.index')->with('sukses', 'Kelengkapan dikirim. Surat kembali diproses.');
     }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Ubah Penempatan')
-@section('judul', 'Ubah Penempatan Magang')
+@section('judul', 'Ubah Penempatan Kerja Praktik')
 @section('menu') @include('partials.menu_admin') @endsection
 
 @section('isi')
@@ -8,6 +8,8 @@
         <table class="rincian">
             <tr><th>Mahasiswa</th><td>{{ $p->mahasiswa?->pengguna?->nama_lengkap }} ({{ $p->mahasiswa?->nim }})</td></tr>
             <tr><th>Tempat</th><td>{{ $p->tempat?->nama_instansi }}</td></tr>
+            <tr><th>Dosen Pembimbing</th><td>{{ $p->dosenPembimbing?->pengguna?->nama_lengkap ?? '-' }}
+                <small style="color:#6b7280">(ditetapkan Kaprodi)</small></td></tr>
         </table>
     </div>
 
@@ -27,17 +29,7 @@
                 </div>
             </div>
             <div class="grup">
-                <label for="id_dosen_pembimbing">Dosen Pembimbing</label>
-                <select class="input" id="id_dosen_pembimbing" name="id_dosen_pembimbing">
-                    <option value="">-- Belum ditetapkan --</option>
-                    @foreach ($dosenList as $d)
-                        <option value="{{ $d->id_dosen }}" @selected(old('id_dosen_pembimbing', $p->id_dosen_pembimbing) === $d->id_dosen)>{{ $d->pengguna?->nama_lengkap }}</option>
-                    @endforeach
-                </select>
-                @error('id_dosen_pembimbing') <div class="galat-field">{{ $message }}</div> @enderror
-            </div>
-            <div class="grup">
-                <label for="status_magang">Status Magang</label>
+                <label for="status_magang">Status Kerja Praktik</label>
                 <select class="input" id="status_magang" name="status_magang">
                     @foreach (['Berjalan', 'Selesai'] as $s)
                         <option value="{{ $s }}" @selected(old('status_magang', $p->status_magang) === $s)>{{ $s }}</option>

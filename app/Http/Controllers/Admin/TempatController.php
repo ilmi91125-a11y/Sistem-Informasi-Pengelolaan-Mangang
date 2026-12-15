@@ -44,7 +44,7 @@ class TempatController extends Controller
 
         TempatMagang::create($data + ['sumber_data' => 'Admin']);
 
-        return redirect()->route('admin.tempat.index')->with('sukses', 'Tempat magang berhasil ditambahkan.');
+        return redirect()->route('admin.tempat.index')->with('sukses', 'Tempat kerja praktik berhasil ditambahkan.');
     }
 
     public function edit(string $id)
@@ -59,7 +59,7 @@ class TempatController extends Controller
         $t = TempatMagang::findOrFail($id);
         $t->update($this->validasi($request));
 
-        return redirect()->route('admin.tempat.index')->with('sukses', 'Data tempat magang diperbarui.');
+        return redirect()->route('admin.tempat.index')->with('sukses', 'Data tempat kerja praktik diperbarui.');
     }
 
     /** Aktifkan/nonaktifkan cepat dari daftar (dipakai juga untuk memvalidasi usulan mahasiswa). */

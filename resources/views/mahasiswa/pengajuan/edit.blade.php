@@ -13,7 +13,7 @@
         @method('PUT')
 
         <div class="panel">
-            <h3>Rencana Magang - {{ $pengajuan->tempat?->nama_instansi }}</h3>
+            <h3>Rencana Kerja Praktik - {{ $pengajuan->tempat?->nama_instansi }}</h3>
             <div class="grup">
                 <label for="rencana_kegiatan">Rencana Kegiatan</label>
                 <textarea class="input" id="rencana_kegiatan" name="rencana_kegiatan" required>{{ old('rencana_kegiatan', $pengajuan->rencana_kegiatan) }}</textarea>

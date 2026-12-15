@@ -18,8 +18,6 @@ class PengajuanController extends Controller
 {
     use ResolvesMahasiswa;
 
-    /** Status pengajuan yang dianggap masih "aktif" untuk satu pendaftaran. */
-    private const STATUS_AKTIF = ['Diajukan', 'Revisi', 'Disetujui'];
 
     private const JENIS_BERKAS = [
         'proposal'         => 'Proposal',
@@ -44,7 +42,8 @@ class PengajuanController extends Controller
 
         $pendaftaranTersedia = PendaftaranMagang::where('id_mahasiswa', $mhs->id_mahasiswa)
             ->where('status_pendaftaran', 'Terdaftar')
-            ->whereDoesntHave('pengajuan', fn ($q) => $q->whereIn('status_pengajuan', self::STATUS_AKTIF))
+            // Boleh mengajukan banyak tempat dalam satu periode, selama belum ada yang Disetujui
+            ->whereNotIn('periode_magang', $this->periodeDisetujui($mhs))
             ->latest('tanggal_daftar')->get();
 
         $tempatList = TempatMagang::where('status_aktif', true)->orderBy('nama_instansi')->get();
@@ -83,12 +82,10 @@ class PengajuanController extends Controller
             return back()->withInput()->withErrors(['id_pendaftaran' => 'Pendaftaran tidak valid.']);
         }
 
-        $adaAktif = PengajuanTempat::where('id_pendaftaran', $pendaftaran->id_pendaftaran)
-            ->whereIn('status_pengajuan', self::STATUS_AKTIF)->exists();
-
-        if ($adaAktif) {
+        // Satu periode boleh punya banyak pengajuan, tetapi tidak lagi bila sudah ada yang disetujui
+        if (in_array($pendaftaran->periode_magang, $this->periodeDisetujui($mhs), true)) {
             return back()->withInput()->withErrors([
-                'id_pendaftaran' => 'Pendaftaran ini sudah memiliki pengajuan yang masih aktif.',
+                'id_pendaftaran' => 'Periode ini sudah memiliki pengajuan yang disetujui.',
             ]);
         }
 
@@ -96,7 +93,19 @@ class PengajuanController extends Controller
             $tempat = TempatMagang::where('id_tempat', $data['id_tempat'])
                 ->where('status_aktif', true)->first();
             if (! $tempat) {
-                return back()->withInput()->withErrors(['id_tempat' => 'Tempat magang tidak valid.']);
+                return back()->withInput()->withErrors(['id_tempat' => 'Tempat kerja praktik tidak valid.']);
+            }
+
+            // Cegah pengajuan ganda ke tempat yang sama yang masih diproses
+            $ganda = PengajuanTempat::whereHas('pendaftaran', fn ($q) => $q
+                    ->where('id_mahasiswa', $mhs->id_mahasiswa)
+                    ->where('periode_magang', $pendaftaran->periode_magang))
+                ->where('id_tempat', $tempat->id_tempat)
+                ->whereIn('status_pengajuan', ['Diajukan', 'Menunggu Kaprodi', 'Revisi'])->exists();
+            if ($ganda) {
+                return back()->withInput()->withErrors([
+                    'id_tempat' => 'Anda masih punya pengajuan aktif ke tempat ini pada periode tersebut.',
+                ]);
             }
         }
 
@@ -129,7 +138,7 @@ class PengajuanController extends Controller
             return $p;
         });
 
-        $this->kabarkanDosen($mhs, $pengajuan, 'Pengajuan Baru', 'Pengajuan tempat magang baru');
+        $this->kabarkanDosen($mhs, $pengajuan, 'Pengajuan Baru', 'Pengajuan tempat kerja praktik baru');
 
         return redirect()->route('mahasiswa.pengajuan.show', $pengajuan->id_pengajuan)
             ->with('sukses', 'Pengajuan berhasil dikirim dan menunggu verifikasi dosen PA.');
@@ -142,13 +151,15 @@ class PengajuanController extends Controller
 
         $riwayat = $pengajuan->verifikasi()->with('dosen.pengguna')
             ->latest('tanggal_verifikasi')->get();
+        $riwayatKaprodi = $pengajuan->verifikasiKaprodi()->with('kaprodi.pengguna')
+            ->latest('tanggal_verifikasi')->get();
 
         // Tandai notifikasi terkait pengajuan ini sudah dibaca
         Notifikasi::where('id_pengguna', $request->user()->id_pengguna)
             ->where('id_referensi', $pengajuan->id_pengajuan)
             ->update(['sudah_dibaca' => true]);
 
-        return view('mahasiswa.pengajuan.show', compact('pengajuan', 'riwayat'));
+        return view('mahasiswa.pengajuan.show', compact('pengajuan', 'riwayat', 'riwayatKaprodi'));
     }
 
     public function edit(Request $request, string $id)
@@ -161,8 +172,13 @@ class PengajuanController extends Controller
                 ->with('galat', 'Pengajuan hanya dapat diperbaiki saat berstatus Revisi.');
         }
 
-        $catatan = $pengajuan->verifikasi()->where('keputusan', 'Revisi')
+        // Catatan revisi terbaru, dari dosen PA atau Kaprodi
+        $catatanPa = $pengajuan->verifikasi()->where('keputusan', 'Revisi')
             ->latest('tanggal_verifikasi')->first();
+        $catatanKaprodi = $pengajuan->verifikasiKaprodi()->where('keputusan', 'Revisi')
+            ->latest('tanggal_verifikasi')->first();
+        $catatan = ($catatanKaprodi && (! $catatanPa || $catatanKaprodi->tanggal_verifikasi >= $catatanPa->tanggal_verifikasi))
+            ? $catatanKaprodi : $catatanPa;
 
         return view('mahasiswa.pengajuan.edit', compact('pengajuan', 'catatan'));
     }
@@ -196,13 +212,21 @@ class PengajuanController extends Controller
             $this->simpanBerkas($pengajuan, $request);
         });
 
-        $this->kabarkanDosen($mhs, $pengajuan, 'Pengajuan Direvisi', 'Pengajuan tempat magang telah direvisi');
+        $this->kabarkanDosen($mhs, $pengajuan, 'Pengajuan Direvisi', 'Pengajuan tempat kerja praktik telah direvisi');
 
         return redirect()->route('mahasiswa.pengajuan.show', $id)
             ->with('sukses', 'Perbaikan dikirim ulang dan menunggu verifikasi dosen PA.');
     }
 
     // ------------------------------------------------------------------
+
+    /** Periode milik mahasiswa ini yang sudah punya pengajuan Disetujui. */
+    private function periodeDisetujui(Mahasiswa $mhs): array
+    {
+        return PendaftaranMagang::where('id_mahasiswa', $mhs->id_mahasiswa)
+            ->whereHas('pengajuan', fn ($q) => $q->where('status_pengajuan', 'Disetujui'))
+            ->pluck('periode_magang')->all();
+    }
 
     /** Ambil pengajuan hanya jika milik mahasiswa ini (selain itu 404). */
     private function milik(Mahasiswa $mhs, string $id, array $with = []): PengajuanTempat
@@ -242,7 +266,7 @@ class PengajuanController extends Controller
             'id_pengguna'      => $penerima,
             'jenis_notifikasi' => $jenis,
             'judul'            => $judul,
-            'pesan'            => $mhs->pengguna->nama_lengkap . ' (' . $mhs->nim . ') menunggu verifikasi pengajuan tempat magang.',
+            'pesan'            => $mhs->pengguna->nama_lengkap . ' (' . $mhs->nim . ') menunggu verifikasi pengajuan tempat kerja praktik.',
             'id_referensi'     => $pengajuan->id_pengajuan,
         ]);
     }

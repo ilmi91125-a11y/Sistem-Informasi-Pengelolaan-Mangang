@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'Informasi Magang')
-@section('judul', 'Informasi dan Ketentuan Magang')
+@section('title', 'Informasi Kerja Praktik')
+@section('judul', 'Informasi dan Ketentuan Kerja Praktik')
 @section('menu') @include('partials.menu_mahasiswa') @endsection
 
 @section('isi')
@@ -18,6 +18,6 @@
             <small style="color:#6b7280">Diperbarui {{ $k->created_at?->format('d/m/Y') }}</small>
         </div>
     @empty
-        <div class="panel"><div class="kosong">Belum ada ketentuan magang yang dipublikasikan.</div></div>
+        <div class="panel"><div class="kosong">Belum ada ketentuan kerja praktik yang dipublikasikan.</div></div>
     @endforelse
 @endsection

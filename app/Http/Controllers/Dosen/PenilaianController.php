@@ -87,8 +87,8 @@ class PenilaianController extends Controller
         Notifikasi::create([
             'id_pengguna'      => $p->mahasiswa->id_pengguna,
             'jenis_notifikasi' => 'Nilai Magang',
-            'judul'            => $sudahAda ? 'Nilai magang diperbarui' : 'Nilai magang tersedia',
-            'pesan'            => 'Nilai akhir magang Anda: ' . number_format($akhir, 2, ',', '.') . '.',
+            'judul'            => $sudahAda ? 'Nilai kerja praktik diperbarui' : 'Nilai kerja praktik tersedia',
+            'pesan'            => 'Nilai akhir kerja praktik Anda: ' . number_format($akhir, 2, ',', '.') . '.',
             'id_referensi'     => $p->id_penempatan,
         ]);
 

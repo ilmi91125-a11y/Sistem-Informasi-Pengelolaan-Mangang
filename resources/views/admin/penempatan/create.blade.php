@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Catat Penempatan')
-@section('judul', 'Catat Penempatan Magang')
+@section('judul', 'Catat Penempatan Kerja Praktik')
 @section('menu') @include('partials.menu_admin') @endsection
 
 @section('isi')
     @if ($kandidat->isEmpty())
-        <div class="info">Tidak ada pengajuan disetujui yang belum ditempatkan.</div>
+        <div class="info">Tidak ada mahasiswa dengan surat konfirmasi yang sudah diterima Kaprodi dan belum ditempatkan.</div>
         <a class="btn btn-abu" href="{{ route('admin.penempatan.index') }}">Kembali</a>
     @else
     <form method="POST" action="{{ route('admin.penempatan.store') }}">
@@ -22,6 +22,7 @@
                                 @selected(old('id_pengajuan') === $k->id_pengajuan)>
                             {{ $k->pendaftaran?->mahasiswa?->pengguna?->nama_lengkap }} ({{ $k->pendaftaran?->mahasiswa?->nim }})
                             - {{ $k->tempat?->nama_instansi }}{{ $k->tempat?->status_aktif ? '' : ' [tempat belum aktif]' }}
+                            (pembimbing: {{ $k->konfirmasi->firstWhere('status_konfirmasi', 'Diterima')?->dosenPembimbing?->pengguna?->nama_lengkap ?? '-' }})
                         </option>
                     @endforeach
                 </select>
@@ -39,17 +40,7 @@
                     @error('tanggal_selesai') <div class="galat-field">{{ $message }}</div> @enderror
                 </div>
             </div>
-            <div class="grup">
-                <label for="id_dosen_pembimbing">Dosen Pembimbing (bisa diisi nanti)</label>
-                <select class="input" id="id_dosen_pembimbing" name="id_dosen_pembimbing">
-                    <option value="">-- Belum ditetapkan --</option>
-                    @foreach ($dosenList as $d)
-                        <option value="{{ $d->id_dosen }}" @selected(old('id_dosen_pembimbing') === $d->id_dosen)>{{ $d->pengguna?->nama_lengkap }}</option>
-                    @endforeach
-                </select>
-                @error('id_dosen_pembimbing') <div class="galat-field">{{ $message }}</div> @enderror
-            </div>
-            <small style="color:#6b7280">Tanggal terisi otomatis dari rencana mahasiswa dan boleh diubah. Tempat harus berstatus aktif.</small>
+            <small style="color:#6b7280">Tanggal terisi otomatis dari rencana mahasiswa dan boleh diubah. Tempat harus berstatus aktif. Dosen pembimbing mengikuti penetapan Kaprodi.</small>
         </div>
 
         <button class="btn" type="submit">Simpan Penempatan</button>

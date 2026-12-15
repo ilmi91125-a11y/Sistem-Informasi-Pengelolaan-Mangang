@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Bimbingan')
-@section('judul', 'Bimbingan Magang')
+@section('judul', 'Bimbingan Kerja Praktik')
 @section('menu') @include('partials.menu_mahasiswa') @endsection
 
 @section('isi')
     @if (! $penempatan)
-        <div class="info">Anda belum memiliki penempatan magang. Bimbingan dapat diisi setelah Tim Akademik mencatat penempatan Anda.</div>
+        <div class="info">Anda belum memiliki penempatan kerja praktik. Bimbingan dapat diisi setelah Tim Akademik mencatat penempatan Anda.</div>
     @else
         <div class="panel">
             <h3>Penempatan</h3>
@@ -45,7 +45,7 @@
                 </form>
             </div>
         @else
-            <div class="info">Magang Anda sudah berstatus Selesai, sehingga bimbingan baru tidak dapat ditambahkan.</div>
+            <div class="info">Kerja Praktik Anda sudah berstatus Selesai, sehingga bimbingan baru tidak dapat ditambahkan.</div>
         @endif
 
         <h3 style="margin:24px 0 12px">Riwayat Bimbingan ({{ $daftar->count() }})</h3>

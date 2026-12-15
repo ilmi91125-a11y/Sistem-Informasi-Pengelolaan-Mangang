@@ -24,7 +24,7 @@
             };
         @endphp
         <div class="kartu {{ $aksenStatus }}">
-            <div class="label">Status Magang</div>
+            <div class="label">Status Kerja Praktik</div>
             <div class="teks">@include('partials.badge', ['status' => $statusMagang])</div>
         </div>
         <div class="kartu k-biru">
@@ -32,7 +32,7 @@
             <div class="angka">{{ $jumlahBimbingan }} <small>pertemuan</small></div>
         </div>
         <div class="kartu {{ ($surat?->status_surat ?? '') === 'Selesai' ? 'k-hijau' : ($surat ? 'k-oranye' : '') }}">
-            <div class="label">Surat Magang</div>
+            <div class="label">Surat Kerja Praktik</div>
             <div class="teks">@include('partials.badge', ['status' => $surat?->status_surat ?? 'Belum ada'])</div>
         </div>
         <div class="kartu k-biru">
@@ -42,7 +42,7 @@
     </div>
 
     <div class="aksi">
-        <a class="btn" href="{{ route('mahasiswa.pendaftaran') }}">Daftar Magang</a>
+        <a class="btn" href="{{ route('mahasiswa.pendaftaran') }}">Daftar Kerja Praktik</a>
         <a class="btn btn-abu" href="{{ route('mahasiswa.pengajuan.index') }}">Pengajuan Saya</a>
     </div>
 
@@ -89,7 +89,7 @@
         </div>
 
         <div class="panel">
-            <h3>Penempatan Magang</h3>
+            <h3>Penempatan Kerja Praktik</h3>
             @if ($penempatan)
                 <table class="rincian">
                     <tr><th>Tempat</th><td>{{ $penempatan->tempat?->nama_instansi }}</td></tr>
@@ -97,7 +97,7 @@
                     <tr><th>Status</th><td>@include('partials.badge', ['status' => $penempatan->status_magang])</td></tr>
                 </table>
             @else
-                <div class="kosong">Belum ada penempatan magang.</div>
+                <div class="kosong">Belum ada penempatan kerja praktik.</div>
             @endif
         </div>
     </div>

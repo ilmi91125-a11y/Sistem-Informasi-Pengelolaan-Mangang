@@ -12,7 +12,7 @@
             <tr><th>Nama</th><td>{{ $mhs?->pengguna?->nama_lengkap }}</td></tr>
             <tr><th>NIM</th><td>{{ $mhs?->nim }}</td></tr>
             <tr><th>Program Studi</th><td>{{ $mhs?->program_studi }} (angkatan {{ $mhs?->angkatan }})</td></tr>
-            <tr><th>Periode Magang</th><td>{{ $pengajuan->pendaftaran?->periode_magang }}</td></tr>
+            <tr><th>Periode Kerja Praktik</th><td>{{ $pengajuan->pendaftaran?->periode_magang }}</td></tr>
         </table>
     </div>
 

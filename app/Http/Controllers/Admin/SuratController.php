@@ -89,15 +89,15 @@ class SuratController extends Controller
         $instansi = $surat->pengajuan->tempat?->nama_instansi;
 
         $pesan = match ($data['status_surat']) {
-            'Selesai'          => "Surat magang untuk {$instansi} sudah selesai. Silakan unduh di menu Surat Magang.",
-            'Perlu Dilengkapi' => "Surat magang untuk {$instansi} perlu dilengkapi. Catatan: {$data['catatan']}",
-            default            => "Surat magang untuk {$instansi} sedang diproses.",
+            'Selesai'          => "Surat kerja praktik untuk {$instansi} sudah selesai. Silakan unduh di menu Surat Kerja Praktik.",
+            'Perlu Dilengkapi' => "Surat kerja praktik untuk {$instansi} perlu dilengkapi. Catatan: {$data['catatan']}",
+            default            => "Surat kerja praktik untuk {$instansi} sedang diproses.",
         };
 
         Notifikasi::create([
             'id_pengguna'      => $mhs->id_pengguna,
             'jenis_notifikasi' => 'Status Surat',
-            'judul'            => 'Surat magang: ' . $data['status_surat'],
+            'judul'            => 'Surat kerja praktik: ' . $data['status_surat'],
             'pesan'            => $pesan,
             'id_referensi'     => $surat->id_surat,
         ]);

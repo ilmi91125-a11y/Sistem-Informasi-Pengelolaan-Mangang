@@ -35,7 +35,7 @@ class KetentuanController extends Controller
             'url_berkas'    => $url,
         ]);
 
-        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan magang berhasil ditambahkan.');
+        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan kerja praktik berhasil ditambahkan.');
     }
 
     public function edit(string $id)
@@ -66,7 +66,7 @@ class KetentuanController extends Controller
             'url_berkas'    => $url,
         ]);
 
-        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan magang berhasil diperbarui.');
+        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan kerja praktik berhasil diperbarui.');
     }
 
     public function destroy(string $id)
@@ -75,7 +75,7 @@ class KetentuanController extends Controller
         $this->hapusFile($k->url_berkas);
         $k->delete();
 
-        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan magang dihapus.');
+        return redirect()->route('admin.ketentuan.index')->with('sukses', 'Ketentuan kerja praktik dihapus.');
     }
 
     private function validasi(Request $request): array

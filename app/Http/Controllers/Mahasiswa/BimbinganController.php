@@ -36,7 +36,7 @@ class BimbinganController extends Controller
         $penempatan = $this->penempatan($mhs);
 
         if (! $penempatan || $penempatan->status_magang !== 'Berjalan') {
-            return back()->with('galat', 'Bimbingan hanya dapat diisi saat magang Anda berstatus Berjalan.');
+            return back()->with('galat', 'Bimbingan hanya dapat diisi saat kerja praktik Anda berstatus Berjalan.');
         }
 
         $data = $this->validasi($request, $penempatan);
@@ -137,7 +137,7 @@ class BimbinganController extends Controller
         ], [
             'tanggal_bimbingan.required'        => 'Tanggal bimbingan wajib diisi.',
             'tanggal_bimbingan.before_or_equal' => 'Tanggal bimbingan tidak boleh di masa depan.',
-            'tanggal_bimbingan.after_or_equal'  => 'Tanggal bimbingan tidak boleh sebelum magang dimulai (' . $penempatan->tanggal_mulai->format('d/m/Y') . ').',
+            'tanggal_bimbingan.after_or_equal'  => 'Tanggal bimbingan tidak boleh sebelum kerja praktik dimulai (' . $penempatan->tanggal_mulai->format('d/m/Y') . ').',
             'topik.required'                    => 'Topik wajib diisi.',
             'topik.max'                         => 'Topik maksimal 150 karakter.',
             'uraian_kegiatan.required'          => 'Uraian kegiatan wajib diisi.',
