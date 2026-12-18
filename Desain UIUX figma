@@ -1,10 +1,60 @@
-/* login */
+/* Section 39 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
 
+
+
+/* login */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
 background: #E8EAF3;
+
+
+/* Group 16 */
+
+position: absolute;
+width: 1366px;
+height: 1024px;
+left: -27px;
+top: 0px;
+
+
+
+/* Group 15 */
+
+position: absolute;
+width: 724px;
+height: 813px;
+left: 615px;
+top: 124px;
+
+
+
+/* Group 14 */
+
+position: absolute;
+width: 724px;
+height: 813px;
+left: 615px;
+top: 124px;
+
+
+
+/* Group 13 */
+
+position: absolute;
+width: 724px;
+height: 813px;
+left: 615px;
+top: 124px;
+
 
 
 /* Group 1 */
@@ -12,7 +62,7 @@ background: #E8EAF3;
 position: absolute;
 width: 724px;
 height: 813px;
-left: 642px;
+left: 615px;
 top: 124px;
 
 
@@ -24,7 +74,7 @@ box-sizing: border-box;
 position: absolute;
 width: 697px;
 height: 710px;
-left: 669px;
+left: 642px;
 top: 124px;
 
 background: #0B2454;
@@ -39,7 +89,7 @@ box-sizing: border-box;
 position: absolute;
 width: 697px;
 height: 710px;
-left: 642px;
+left: 615px;
 top: 152px;
 
 background: #FFFFFF;
@@ -115,7 +165,7 @@ font-size: 16px;
 line-height: 24px;
 /* identical to box height */
 
-color: #000000;
+color: rgba(0, 0, 0, 0.5);
 
 
 
@@ -151,6 +201,7 @@ line-height: 24px;
 
 color: #000000;
 
+opacity: 0.2;
 
 
 /* Vector */
@@ -202,6 +253,26 @@ color: #000000;
 
 
 
+/* Group 12 */
+
+position: absolute;
+width: 514px;
+height: 56px;
+left: 93px;
+top: 496px;
+
+
+
+/* Group 11 */
+
+position: absolute;
+width: 514px;
+height: 56px;
+left: 93px;
+top: 496px;
+
+
+
 /* Frame 7 */
 
 box-sizing: border-box;
@@ -209,8 +280,8 @@ box-sizing: border-box;
 position: absolute;
 width: 514px;
 height: 56px;
-left: calc(50% - 514px/2 + 0.5px);
-top: 503px;
+left: calc(50% - 514px/2 + 1.5px);
+top: 496px;
 
 background: rgba(49, 129, 234, 0.99);
 border: 1px solid rgba(0, 0, 0, 0.41);
@@ -220,20 +291,66 @@ border-radius: 10px;
 /* Masuk */
 
 position: absolute;
-width: 69px;
-height: 30px;
-left: 213px;
-top: 13px;
+width: 67.62px;
+height: 14.96px;
+left: 214.24px;
+top: 20.2px;
 
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 700;
-font-size: 20px;
-line-height: 30px;
-/* identical to box height */
 
-color: #FFFFFF;
 
+/* Vector */
+
+position: absolute;
+width: 11.06px;
+height: 14.8px;
+left: 270.8px;
+top: 20.2px;
+
+background: #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+width: 11.12px;
+height: 11.28px;
+left: 257.23px;
+top: 23.84px;
+
+background: #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+width: 9.66px;
+height: 11.48px;
+left: 245.57px;
+top: 23.68px;
+
+background: #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+width: 11.78px;
+height: 11.48px;
+left: 231.92px;
+top: 23.68px;
+
+background: #FFFFFF;
+
+
+/* Vector */
+
+position: absolute;
+width: 15.9px;
+height: 14.04px;
+left: 214.24px;
+top: 20.96px;
+
+background: #FFFFFF;
 
 
 /* login-rounded */
@@ -262,7 +379,7 @@ background: #000000;
 position: absolute;
 width: 270px;
 height: 24px;
-left: calc(50% - 270px/2 + 262px);
+left: calc(50% - 270px/2 + 235px);
 top: 767px;
 
 font-family: 'Poppins';
@@ -281,7 +398,7 @@ color: #000000;
 position: absolute;
 width: 317px;
 height: 24px;
-left: 823px;
+left: 796px;
 top: 913px;
 
 font-family: 'Poppins';
@@ -295,22 +412,179 @@ color: #000000;
 
 
 
+/* Group 14 */
+
+position: absolute;
+width: 562px;
+height: 1024px;
+left: -27px;
+top: 0px;
+
+
+
+/* Group 13 */
+
+position: absolute;
+width: 562px;
+height: 1024px;
+left: -27px;
+top: 0px;
+
+
+
+/* LOGIN */
+
+position: absolute;
+width: 562px;
+height: 1024px;
+left: -27px;
+top: 0px;
+
+background: #0B2454;
+
+
+/* Sistem Informasi Pengelolaan Magang Akdemik */
+
+position: absolute;
+width: 478px;
+height: 30px;
+left: calc(50% - 478px/2);
+top: 964px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 400;
+font-size: 20px;
+line-height: 30px;
+/* identical to box height */
+
+color: #FFFFFF;
+
+
+
+/* SIM MAGANG Fakultas Sain dan Teknologi */
+
+position: absolute;
+width: 292px;
+height: 60px;
+left: calc(50% - 292px/2 + 122px);
+top: 129px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 30px;
+
+color: #FFFFFF;
+
+
+
+/* Mengelolah Proses magang mahasiswa secara digital dan terintegrasi. */
+
+position: absolute;
+width: 328px;
+height: 90px;
+left: 179px;
+top: 380px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 30px;
+
+color: #FFFFFF;
+
+
+
+/* Verifikasi, pengelolaan data, penilaian, dan rekapitulasi magang. */
+
+position: absolute;
+width: 319px;
+height: 90px;
+left: 176px;
+top: 540px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 30px;
+
+color: #FFFFFF;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 13.52%;
+right: 78.83%;
+top: 53.91%;
+bottom: 40.33%;
+
+background: rgba(49, 129, 234, 0.99);
+
+
+/* note-edit */
+
+position: absolute;
+width: 50px;
+height: 59px;
+left: 69px;
+top: 398px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 12.5%;
+right: 4.17%;
+top: 12.5%;
+bottom: 8.33%;
+
+background: rgba(49, 129, 234, 0.99);
+
+
+/* image 1 */
+
+position: absolute;
+width: 225px;
+height: 218px;
+left: -8px;
+top: 50px;
+
+background: url(image);
+
+
+/* Section 36 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar mahasiswa */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1025px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -528,25 +802,6 @@ color: #FFFFFF;
 
 
 
-/* Logout */
-
-position: absolute;
-width: 57px;
-height: 24px;
-left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 700;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
 /* Vector 1 */
 
 position: absolute;
@@ -595,9 +850,28 @@ color: #000000;
 
 
 
+/* Logout */
+
+position: absolute;
+width: 57px;
+height: 24px;
+left: calc(50% - 57px/2 - 603.5px);
+top: 980px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height */
+
+color: #FFFFFF;
+
+
+
 /* Frame 10 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -647,7 +921,7 @@ color: #00FF15;
 
 /* Frame 12 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -697,7 +971,7 @@ color: #FFFFFF;
 
 /* Frame 13 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -765,7 +1039,7 @@ color: #000000;
 
 /* Frame 11 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -813,22 +1087,32 @@ color: #FFFFFF;
 
 
 
-/* dashboar Inforamasi tempat magang */
+/* Section 35 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+
+
+
+/* dashboar Informasi tempat magang */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -1052,7 +1336,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 980px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -1067,7 +1351,7 @@ color: #FFFFFF;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 87px;
 height: 19px;
 left: 1262px;
@@ -1108,7 +1392,7 @@ color: #000000;
 
 /* Frame 15 */
 
-position: relative;
+position: absolute;
 width: 1096px;
 height: 56px;
 left: calc(50% - 1096px/2 + 116px);
@@ -1271,7 +1555,7 @@ background: #000000;
 position: absolute;
 width: 58px;
 height: 30px;
-left: 978px;
+left: 977px;
 top: 141px;
 
 font-family: 'Poppins';
@@ -1290,7 +1574,7 @@ color: #0032FA;
 position: absolute;
 width: 24px;
 height: 24px;
-left: 1041px;
+left: 1038px;
 top: 144px;
 
 
@@ -1338,6 +1622,26 @@ top: 463px;
 
 background: rgba(115, 115, 115, 0.65);
 border-radius: 10px;
+
+
+/* Group 22 */
+
+position: absolute;
+width: 87px;
+height: 19px;
+left: 968px;
+top: 146px;
+
+
+
+/* Group 21 */
+
+position: absolute;
+width: 87px;
+height: 19px;
+left: 968px;
+top: 146px;
+
 
 
 /* Frame 17 */
@@ -1512,6 +1816,16 @@ color: #FFFFFF;
 
 
 
+/* Group 23 */
+
+position: absolute;
+width: 87px;
+height: 19px;
+left: 968px;
+top: 146px;
+
+
+
 /* Frame 17 */
 
 position: absolute;
@@ -1624,22 +1938,32 @@ background: rgba(0, 233, 12, 0.25);
 border-radius: 20px;
 
 
+/* Section 34 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar pendaftaran magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -1863,7 +2187,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 987px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -2300,7 +2624,7 @@ background: #000000;
 
 /* Frame 25 */
 
-position: relative;
+position: absolute;
 width: 205px;
 height: 45px;
 left: 1176px;
@@ -2331,7 +2655,7 @@ color: #FFFFFF;
 
 /* Frame 26 */
 
-position: relative;
+position: absolute;
 width: 130px;
 height: 45px;
 left: 1021px;
@@ -2360,22 +2684,32 @@ color: #0B2454;
 
 
 
+/* Section 33 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Lokasi magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -2598,8 +2932,8 @@ color: #FFFFFF;
 position: absolute;
 width: 57px;
 height: 24px;
-left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+left: calc(50% - 57px/2 - 2.5px);
+top: 979px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -3077,7 +3411,7 @@ background: #000000;
 
 /* Frame 25 */
 
-position: relative;
+position: absolute;
 width: 205px;
 height: 45px;
 left: 1176px;
@@ -3108,7 +3442,7 @@ color: #FFFFFF;
 
 /* Frame 26 */
 
-position: relative;
+position: absolute;
 width: 130px;
 height: 45px;
 left: 1021px;
@@ -3137,22 +3471,32 @@ color: #FFFFFF;
 
 
 
+/* Section 32 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Surat magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -3376,7 +3720,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 983px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -3994,22 +4338,32 @@ color: #0032FA;
 
 
 
+/* Section 29 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Bimbingan magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -4233,7 +4587,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 984px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -4456,7 +4810,7 @@ background: #000000;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 120px;
 left: 294px;
@@ -4786,22 +5140,32 @@ color: #FFFFFF;
 
 
 
+/* Section 28 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Laporan magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -5006,7 +5370,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 968px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -5223,7 +5587,7 @@ color: #FFFFFF;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 120px;
 left: 289px;
@@ -5272,7 +5636,7 @@ color: #040404;
 
 /* Frame 18 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 120px;
 left: 289px;
@@ -5302,7 +5666,7 @@ color: #FFFFFF;
 
 /* Frame 19 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 120px;
 left: 289px;
@@ -5332,7 +5696,7 @@ color: #FFFFFF;
 
 /* Frame 20 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 137px;
 left: 289px;
@@ -5398,7 +5762,7 @@ position: absolute;
 width: 42px;
 height: 34px;
 left: calc(50% - 42px/2 + 0.5px);
-top: 9px;
+top: 13px;
 
 
 
@@ -5413,11 +5777,21 @@ bottom: 6.83%;
 background: #000000;
 
 
+/* Section 21 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Penilaian magang */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -5940,11 +6314,51 @@ color: #000000;
 
 
 
-/* dashboar setting magang */
+/* Section 25 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+
+
+
+/* Frame 40 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* Group 20 */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* Group 17 */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* dashboar setting magang */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -6601,11 +7015,41 @@ color: #00FF15;
 
 
 
-/* dashboar setting magang Dosen */
+/* Section 24 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+
+
+
+/* Frame 38 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* Group 18 */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* dashboar setting magang Dosen */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -7273,11 +7717,41 @@ color: #00FF15;
 
 
 
-/* dashboar setting magang Akama */
+/* Section 19 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+
+
+
+/* Frame 39 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* Frame 37 */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
+
+
+
+/* dashboar setting magang Akama */
+
+position: absolute;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -7648,10 +8122,10 @@ bottom: 79.13%;
 background: #000000;
 
 
-/* Admin Akademik Administrator AKAM */
+/* Admin Akademik Administrator AKAMA */
 
 position: absolute;
-width: 198px;
+width: 212px;
 height: 60px;
 left: 710px;
 top: 235px;
@@ -7816,11 +8290,21 @@ color: #000000;
 
 
 
+/* Section 22 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Penilaian magang Dosen */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -8367,11 +8851,21 @@ color: #FFFFFF;
 
 
 
-/* dashboar Penilaian magang Dosen */
+/* Section 23 */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+
+
+
+/* dashboar Penilaian magang Akama */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
@@ -8998,22 +9492,32 @@ color: #FFFFFF;
 
 
 
+/* Section 27 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Laporan magang Dosen */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -9237,7 +9741,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 981px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -9319,7 +9823,7 @@ color: #000000;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -9395,7 +9899,7 @@ color: #FFFFFF;
 
 /* Frame 18 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -9471,7 +9975,7 @@ color: #FFFFFF;
 
 /* Frame 19 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -9732,6 +10236,14 @@ font-size: 20px;
 line-height: 30px;
 
 color: #FFFFFF;
+
+
+
+/* Section 26 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
 
 
 
@@ -9740,17 +10252,19 @@ color: #FFFFFF;
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1025px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -9974,7 +10488,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 988px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -10056,7 +10570,7 @@ color: #000000;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -10132,7 +10646,7 @@ color: #FFFFFF;
 
 /* Frame 18 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -10208,7 +10722,7 @@ color: #FFFFFF;
 
 /* Frame 19 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 168px;
 left: 289px;
@@ -10472,22 +10986,32 @@ color: #FFFFFF;
 
 
 
+/* Section 30 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Bimbingan magang Dosen */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -10711,7 +11235,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 985px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -10812,7 +11336,7 @@ color: #000000;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 196px;
 left: 294px;
@@ -10907,7 +11431,7 @@ color: #FFFFFF;
 
 /* Frame 18 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 118px;
 left: 294px;
@@ -11137,22 +11661,32 @@ color: #FFFFFF;
 
 
 
+/* Section 31 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Bimbingan magang Akama */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -11376,7 +11910,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 972px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11548,7 +12082,7 @@ top: 11px;
 
 /* Frame 17 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 196px;
 left: 294px;
@@ -11612,7 +12146,7 @@ color: #FFFFFF;
 
 /* Frame 18 */
 
-position: relative;
+position: absolute;
 width: 1087px;
 height: 196px;
 left: 294px;
@@ -11674,22 +12208,32 @@ color: #FFFFFF;
 
 
 
+/* Section 37 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar dosen */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -11774,51 +12318,13 @@ color: #FFFFFF;
 
 
 
-/* Pendaftaran Magang */
-
-position: absolute;
-width: 172px;
-height: 24px;
-left: calc(50% - 172px/2 - 2px);
-top: 216px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
-/* Pengajuan Lokasi */
-
-position: absolute;
-width: 140px;
-height: 24px;
-left: calc(50% - 140px/2);
-top: 258px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
 /* Surat Magang */
 
 position: absolute;
 width: 114px;
 height: 24px;
 left: calc(50% - 114px/2 - 2px);
-top: 304px;
+top: 216px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11837,7 +12343,7 @@ position: absolute;
 width: 88px;
 height: 24px;
 left: calc(50% - 88px/2 - 2px);
-top: 350px;
+top: 261px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11856,7 +12362,7 @@ position: absolute;
 width: 66px;
 height: 24px;
 left: calc(50% - 66px/2 - 1px);
-top: 396px;
+top: 307px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11875,7 +12381,7 @@ position: absolute;
 width: 74px;
 height: 24px;
 left: calc(50% - 74px/2 - 2px);
-top: 443px;
+top: 354px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11894,7 +12400,7 @@ position: absolute;
 width: 95px;
 height: 24px;
 left: calc(50% - 95px/2 - 1.5px);
-top: 488px;
+top: 399px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11913,7 +12419,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 980px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -11976,7 +12482,7 @@ color: #000000;
 
 /* Frame 10 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -12026,7 +12532,7 @@ color: #FFFFFF;
 
 /* Frame 12 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -12076,7 +12582,7 @@ color: #FFFFFF;
 
 /* Frame 14 */
 
-position: relative;
+position: absolute;
 width: 1074px;
 height: 473px;
 left: calc(50% - 1074px/2 + 112px);
@@ -12184,7 +12690,7 @@ color: #FFFFFF;
 
 /* Frame 13 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -12291,7 +12797,7 @@ color: #000000;
 
 /* Frame 11 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -12339,22 +12845,32 @@ color: #FFFFFF;
 
 
 
+/* Section 38 */
+
+position: relative;
+width: 1440px;
+height: 1024px;
+
+
+
 /* dashboar Akademik */
 
 position: relative;
 width: 1440px;
 height: 1024px;
+left: 0px;
+top: 0px;
 
 background: #E8EAF3;
 
 
 /* Frame 9 */
 
-position: relative;
+position: absolute;
 width: 234px;
-height: 1081px;
+height: 1024px;
 left: 0px;
-top: -25px;
+top: 0px;
 
 background: #0B2454;
 border-radius: 10px;
@@ -12439,70 +12955,13 @@ color: #FFFFFF;
 
 
 
-/* Pendaftaran Magang */
-
-position: absolute;
-width: 172px;
-height: 24px;
-left: calc(50% - 172px/2 - 2px);
-top: 216px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
-/* Pengajuan Lokasi */
-
-position: absolute;
-width: 140px;
-height: 24px;
-left: calc(50% - 140px/2);
-top: 258px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
-/* Surat Magang */
-
-position: absolute;
-width: 114px;
-height: 24px;
-left: calc(50% - 114px/2 - 2px);
-top: 304px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 24px;
-/* identical to box height */
-
-color: #FFFFFF;
-
-
-
 /* Bimbingan */
 
 position: absolute;
 width: 88px;
 height: 24px;
-left: calc(50% - 88px/2 - 2px);
-top: 350px;
+left: calc(50% - 88px/2 + 2px);
+top: 214px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -12520,8 +12979,8 @@ color: #FFFFFF;
 position: absolute;
 width: 66px;
 height: 24px;
-left: calc(50% - 66px/2 - 1px);
-top: 396px;
+left: calc(50% - 66px/2 + 2px);
+top: 260px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -12539,8 +12998,8 @@ color: #FFFFFF;
 position: absolute;
 width: 74px;
 height: 24px;
-left: calc(50% - 74px/2 - 2px);
-top: 443px;
+left: calc(50% - 74px/2 + 2px);
+top: 307px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -12558,8 +13017,8 @@ color: #FFFFFF;
 position: absolute;
 width: 95px;
 height: 24px;
-left: calc(50% - 95px/2 - 1.5px);
-top: 488px;
+left: calc(50% - 95px/2 + 1.5px);
+top: 352px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -12578,7 +13037,7 @@ position: absolute;
 width: 57px;
 height: 24px;
 left: calc(50% - 57px/2 - 5.5px);
-top: 1007px;
+top: 980px;
 
 font-family: 'Poppins';
 font-style: normal;
@@ -12641,7 +13100,7 @@ color: #000000;
 
 /* Frame 10 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -12691,7 +13150,7 @@ color: #FFFFFF;
 
 /* Frame 12 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 295px;
@@ -12741,7 +13200,7 @@ color: #FFFFFF;
 
 /* Frame 14 */
 
-position: relative;
+position: absolute;
 width: 1074px;
 height: 473px;
 left: calc(50% - 1074px/2 + 112px);
@@ -12849,7 +13308,7 @@ color: #FFFFFF;
 
 /* Frame 13 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -12956,7 +13415,7 @@ color: #000000;
 
 /* Frame 11 */
 
-position: relative;
+position: absolute;
 width: 517px;
 height: 100px;
 left: 852px;
@@ -13004,143 +13463,77 @@ color: #FFFFFF;
 
 
 
-/* Section 1 */
+/* Section 21 */
 
 position: relative;
-width: 562px;
+width: 1440px;
 height: 1024px;
 
 
 
-/* LOGIN */
+/* Detail */
 
 position: relative;
-width: 562px;
-height: 1024px;
+width: 1266px;
+height: 775px;
 left: 0px;
 top: 0px;
 
 background: #0B2454;
 
 
-/* Sistem Informasi Pengelolaan Magang Akdemik */
+/* DETAIL */
 
 position: absolute;
-width: 478px;
-height: 30px;
-left: calc(50% - 478px/2);
-top: 964px;
+width: 216px;
+height: 96px;
+left: calc(50% - 216px/2);
+top: 339px;
 
 font-family: 'Poppins';
-font-style: normal;
-font-weight: 400;
-font-size: 20px;
-line-height: 30px;
+font-style: italic;
+font-weight: 700;
+font-size: 64px;
+line-height: 96px;
 /* identical to box height */
 
 color: #FFFFFF;
 
 
 
-/* SIM MAGANG Fakultas Sain dan Teknologi */
-
-position: absolute;
-width: 292px;
-height: 60px;
-left: calc(50% - 292px/2 + 122px);
-top: 129px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 700;
-font-size: 20px;
-line-height: 30px;
-
-color: #FFFFFF;
-
-
-
-/* Mengelolah Proses magang mahasiswa secara digital dan terintegrasi. */
-
-position: absolute;
-width: 328px;
-height: 90px;
-left: 179px;
-top: 380px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 700;
-font-size: 20px;
-line-height: 30px;
-
-color: #FFFFFF;
-
-
-
-/* Verifikasi, pengelolaan data, penilaian, dan rekapitulasi magang. */
-
-position: absolute;
-width: 319px;
-height: 90px;
-left: 176px;
-top: 540px;
-
-font-family: 'Poppins';
-font-style: normal;
-font-weight: 700;
-font-size: 20px;
-line-height: 30px;
-
-color: #FFFFFF;
-
-
-
-/* Vector */
-
-position: absolute;
-left: 13.52%;
-right: 78.83%;
-top: 53.91%;
-bottom: 40.33%;
-
-background: rgba(49, 129, 234, 0.99);
-
-
-/* note-edit */
-
-position: absolute;
-width: 50px;
-height: 59px;
-left: 69px;
-top: 398px;
-
-
-
-/* Vector */
-
-position: absolute;
-left: 12.5%;
-right: 4.17%;
-top: 12.5%;
-bottom: 8.33%;
-
-background: rgba(49, 129, 234, 0.99);
-
-
-/* image 1 */
-
-position: absolute;
-width: 225px;
-height: 218px;
-left: 19px;
-top: 50px;
-
-background: url(image.png);
-
-
-/* search */
+/* Section 21 */
 
 position: relative;
-width: 24px;
-height: 24px;
+width: 1440px;
+height: 1024px;
+
+
+
+/* Frame 41 */
+
+position: relative;
+width: 1183px;
+height: 736px;
+left: 0px;
+top: 0px;
+
+background: #0B2454;
+
+
+/* TERKIRIM */
+
+position: absolute;
+width: 186px;
+height: 60px;
+left: calc(50% - 186px/2 + 0.5px);
+top: 308px;
+
+font-family: 'Poppins';
+font-style: italic;
+font-weight: 700;
+font-size: 40px;
+line-height: 60px;
+/* identical to box height */
+
+color: #FFFFFF;
+
