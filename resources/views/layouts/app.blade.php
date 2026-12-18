@@ -27,6 +27,7 @@
         <nav aria-label="Menu utama">
             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard*', 'mahasiswa.dashboard') ? 'aktif' : '' }}">@include('partials.icon', ['n' => 'home']) <span>Dashboard</span></a>
             @yield('menu')
+            <a href="{{ route('akun.password') }}" class="{{ request()->routeIs('akun.*') ? 'aktif' : '' }}" style="margin-bottom:10px">Ganti Password</a>
         </nav>
         <form class="logout" method="POST" action="{{ route('logout') }}">
             @csrf

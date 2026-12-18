@@ -112,3 +112,4 @@ input[type=file].input { padding:9px 12px; }
   .rincian th { width:130px; }
 }
 @media print { .sidebar,.menu-toggle,.logout { display:none; } .konten { padding:0; } body { background:#fff; } }
+

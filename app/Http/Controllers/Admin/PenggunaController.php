@@ -7,6 +7,7 @@ use App\Models\Dosen;
 use App\Models\Kaprodi;
 use App\Models\Mahasiswa;
 use App\Models\Pengguna;
+use App\Support\Prodi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -146,13 +147,13 @@ class PenggunaController extends Controller
         if ($role === 'Kaprodi') {
             $aturan['nidn'] = ['nullable', 'string', 'max:20',
                 Rule::unique('kaprodi', 'nidn')->ignore($u?->kaprodi?->id_kaprodi, 'id_kaprodi')];
-            $aturan['program_studi'] = ['required', 'string', 'max:50'];
+            $aturan['program_studi'] = ['required', 'string', Rule::in($this->prodiBoleh($u?->kaprodi?->program_studi))];
         }
 
         if ($role === 'Mahasiswa') {
             $aturan['nim'] = ['required', 'string', 'max:15',
                 Rule::unique('mahasiswa', 'nim')->ignore($u?->mahasiswa?->id_mahasiswa, 'id_mahasiswa')];
-            $aturan['program_studi'] = ['required', 'string', 'max:50'];
+            $aturan['program_studi'] = ['required', 'string', Rule::in($this->prodiBoleh($u?->mahasiswa?->program_studi))];
             $aturan['angkatan']      = ['required', 'integer', 'min:2000', 'max:' . (now()->year + 1)];
             $aturan['id_dosen_pa']   = ['required', 'string', 'exists:dosen,id_dosen'];
         }
@@ -169,6 +170,7 @@ class PenggunaController extends Controller
             'angkatan.max'     => 'Angkatan tidak valid.',
             'id_dosen_pa.exists' => 'Dosen PA tidak valid.',
             'role.in'          => 'Role tidak valid.',
+            'program_studi.in' => 'Pilih program studi dari daftar (' . implode(' atau ', Prodi::DAFTAR) . ').',
         ];
 
         return [$aturan, $pesan];
@@ -196,7 +198,13 @@ class PenggunaController extends Controller
         }
     }
 
-    /** Program studi yang sudah dipakai mahasiswa (saran isian untuk Kaprodi). */
+    /** Pilihan resmi; nilai lama milik akun yang sedang diubah tetap boleh disimpan apa adanya. */
+    private function prodiBoleh(?string $saatIni): array
+    {
+        return array_values(array_filter(array_unique([...Prodi::DAFTAR, $saatIni])));
+    }
+
+    /** Program studi yang sudah dipakai mahasiswa (tidak dipakai lagi oleh form; dipertahankan untuk kompatibilitas). */
     private function prodiList()
     {
         return Mahasiswa::query()->distinct()->orderBy('program_studi')->pluck('program_studi');

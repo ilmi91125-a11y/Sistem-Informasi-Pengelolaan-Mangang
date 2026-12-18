@@ -6,6 +6,7 @@ use App\Models\Bimbingan;
 use App\Models\Dosen;
 use App\Models\KonfirmasiMagang;
 use App\Models\LaporanMagang;
+use App\Models\PendaftaranSeminar;
 use App\Models\Mahasiswa;
 use App\Models\Notifikasi;
 use App\Models\PengajuanTempat;
@@ -37,7 +38,7 @@ class DashboardController extends Controller
             ->whereHas('pendaftaran', fn ($q) => $q->where('id_mahasiswa', $id))
             ->latest('tanggal_pengajuan')->first() : null;
 
-        $penempatan = $id ? PenempatanMagang::with('tempat')
+        $penempatan = $id ? PenempatanMagang::with(['tempat', 'jadwalUjian'])
             ->where('id_mahasiswa', $id)->latest('created_at')->first() : null;
 
         $surat = $id ? SuratMagang::whereHas('pengajuan.pendaftaran',
@@ -79,6 +80,12 @@ class DashboardController extends Controller
             ->whereHas('penempatan', fn ($q) => $q->where('id_dosen_pembimbing', $id))
             ->count() : 0;
 
+        $ujianDijadwalkan = $id ? PenempatanMagang::where('id_dosen_penguji', $id)
+            ->whereHas('jadwalUjian')->whereDoesntHave('ujian')->count() : 0;
+
+        $ujianMenunggu = $id ? PenempatanMagang::where('id_dosen_penguji', $id)
+            ->whereDoesntHave('ujian')->count() : 0;
+
         $belumDinilai = $id ? PenempatanMagang::where('id_dosen_pembimbing', $id)
             ->whereDoesntHave('penilaian')->count() : 0;
 
@@ -96,7 +103,7 @@ class DashboardController extends Controller
 
         return view('dashboard.dosen', compact(
             'user', 'dosen', 'mahasiswaPa', 'pengajuanMenunggu',
-            'mahasiswaBimbingan', 'laporanMenunggu', 'bimbinganMenunggu', 'belumDinilai', 'pengajuanTerbaru', 'notifikasi'
+            'mahasiswaBimbingan', 'laporanMenunggu', 'bimbinganMenunggu', 'belumDinilai', 'ujianMenunggu', 'ujianDijadwalkan', 'pengajuanTerbaru', 'notifikasi'
         ));
     }
 
@@ -137,6 +144,12 @@ class DashboardController extends Controller
         $konfirmasiMenunggu = $prodi ? KonfirmasiMagang::where('status_konfirmasi', 'Diunggah')
             ->whereHas('pengajuan.pendaftaran.mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
 
+        $tanpaPenguji = $prodi ? PenempatanMagang::where('status_magang', 'Berjalan')->whereNull('id_dosen_penguji')
+            ->whereHas('mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
+
+        $seminarMenunggu = $prodi ? PendaftaranSeminar::where('status_seminar', 'Diajukan')
+            ->whereHas('penempatan.mahasiswa', fn ($q) => $q->where('program_studi', $prodi))->count() : 0;
+
         $totalMahasiswa = $prodi ? Mahasiswa::where('program_studi', $prodi)->count() : 0;
 
         $sedangMagang = $prodi ? PenempatanMagang::where('status_magang', 'Berjalan')
@@ -148,7 +161,7 @@ class DashboardController extends Controller
 
         return view('dashboard.kaprodi', compact(
             'user', 'kaprodi', 'pengajuanMenunggu', 'konfirmasiMenunggu',
-            'totalMahasiswa', 'sedangMagang', 'notifikasi'
+            'totalMahasiswa', 'sedangMagang', 'tanpaPenguji', 'seminarMenunggu', 'notifikasi'
         ));
     }
 
@@ -162,7 +175,9 @@ class DashboardController extends Controller
                       'Status Surat', 'Permohonan Surat', 'Surat Dilengkapi',
                       'Bimbingan Baru', 'Tanggapan Bimbingan',
                       'Laporan Baru', 'Hasil Laporan', 'Nilai Magang',
-                      'Menunggu Kaprodi', 'Konfirmasi Baru', 'Hasil Konfirmasi'];
+                      'Menunggu Kaprodi', 'Konfirmasi Baru', 'Hasil Konfirmasi',
+                      'Penguji Baru', 'Nilai Penguji', 'Jadwal Ujian',
+                      'Seminar Baru', 'Hasil Seminar', 'Jadwal Uji'];
 
         $ids = $notifikasi->where('sudah_dibaca', false)
             ->reject(fn ($n) => in_array($n->jenis_notifikasi, $adaTujuan, true))

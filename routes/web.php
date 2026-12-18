@@ -1,26 +1,31 @@
 <?php
 
 use App\Http\Controllers\Admin\DataMahasiswaController;
+use App\Http\Controllers\Admin\ImporPenggunaController;
 use App\Http\Controllers\Admin\KetentuanController;
 use App\Http\Controllers\Admin\PenempatanController;
 use App\Http\Controllers\Admin\RekapController;
 use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\SuratController as AdminSuratController;
 use App\Http\Controllers\Admin\TempatController;
+use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dosen\BimbinganController as DosenBimbinganController;
 use App\Http\Controllers\Dosen\LaporanController as DosenLaporanController;
 use App\Http\Controllers\Dosen\PenilaianController as DosenPenilaianController;
+use App\Http\Controllers\Dosen\UjianController;
 use App\Http\Controllers\Dosen\VerifikasiController;
 use App\Http\Controllers\Kaprodi\KonfirmasiController as KaprodiKonfirmasiController;
 use App\Http\Controllers\Kaprodi\PembimbingController;
+use App\Http\Controllers\Kaprodi\SeminarController as KaprodiSeminarController;
 use App\Http\Controllers\Kaprodi\PengajuanController as KaprodiPengajuanController;
 use App\Http\Controllers\Mahasiswa\BimbinganController;
 use App\Http\Controllers\Mahasiswa\InformasiController;
 use App\Http\Controllers\Mahasiswa\KonfirmasiController;
 use App\Http\Controllers\Mahasiswa\LaporanController;
 use App\Http\Controllers\Mahasiswa\PenilaianController;
+use App\Http\Controllers\Mahasiswa\SeminarController;
 use App\Http\Controllers\Mahasiswa\PendaftaranController;
 use App\Http\Controllers\Mahasiswa\PengajuanController;
 use App\Http\Controllers\Mahasiswa\SuratController;
@@ -44,6 +49,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Pengaturan akun milik sendiri (semua role)
+    Route::get('/akun/password', [AkunController::class, 'formPassword'])->name('akun.password');
+    Route::put('/akun/password', [AkunController::class, 'ubahPassword'])
+        ->middleware('throttle:6,1')->name('akun.password.ubah');
+
     Route::get('/dosen/dashboard', [DashboardController::class, 'dosen'])
         ->middleware(RoleMiddleware::class . ':Dosen')->name('dashboard.dosen');
 
@@ -63,6 +73,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/konfirmasi/{id}', [KaprodiKonfirmasiController::class, 'show'])->name('konfirmasi.show');
         Route::post('/konfirmasi/{id}', [KaprodiKonfirmasiController::class, 'putuskan'])->name('konfirmasi.putuskan');
 
+        Route::get('/seminar', [KaprodiSeminarController::class, 'index'])->name('seminar.index');
+        Route::get('/seminar/{id}', [KaprodiSeminarController::class, 'show'])->name('seminar.show');
+        Route::post('/seminar/{id}/jadwalkan', [KaprodiSeminarController::class, 'jadwalkan'])->name('seminar.jadwalkan');
+        Route::post('/seminar/{id}/tolak', [KaprodiSeminarController::class, 'tolak'])->name('seminar.tolak');
+
         Route::get('/pembimbing', [PembimbingController::class, 'index'])->name('pembimbing.index');
         Route::get('/pembimbing/{id}/ubah', [PembimbingController::class, 'edit'])->name('pembimbing.edit');
         Route::put('/pembimbing/{id}', [PembimbingController::class, 'update'])->name('pembimbing.update');
@@ -72,6 +87,14 @@ Route::middleware('auth')->group(function () {
     Route::middleware(RoleMiddleware::class . ':Admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/rekapitulasi', [RekapController::class, 'index'])->name('rekap.index');
         Route::get('/rekapitulasi/ekspor', [RekapController::class, 'ekspor'])->name('rekap.ekspor');
+
+        Route::get('/pengguna/impor', [ImporPenggunaController::class, 'form'])->name('pengguna.impor');
+        Route::get('/pengguna/impor/templat', [ImporPenggunaController::class, 'templat'])->name('pengguna.impor.templat');
+        Route::post('/pengguna/impor/periksa', [ImporPenggunaController::class, 'periksa'])->name('pengguna.impor.periksa');
+        Route::get('/pengguna/impor/pratinjau', [ImporPenggunaController::class, 'pratinjau'])->name('pengguna.impor.pratinjau');
+        Route::post('/pengguna/impor/simpan', [ImporPenggunaController::class, 'simpan'])->name('pengguna.impor.simpan');
+        Route::get('/pengguna/impor/hasil', [ImporPenggunaController::class, 'hasil'])->name('pengguna.impor.hasil');
+        Route::get('/pengguna/impor/unduh', [ImporPenggunaController::class, 'unduh'])->name('pengguna.impor.unduh');
 
         Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
         Route::get('/pengguna/baru', [PenggunaController::class, 'create'])->name('pengguna.create');
@@ -109,6 +132,10 @@ Route::middleware('auth')->group(function () {
 
     // ---------------- DOSEN ----------------
     Route::middleware(RoleMiddleware::class . ':Dosen')->prefix('dosen')->name('dosen.')->group(function () {
+        Route::get('/ujian', [UjianController::class, 'index'])->name('ujian.index');
+        Route::get('/ujian/{id}', [UjianController::class, 'show'])->name('ujian.show');
+        Route::put('/ujian/{id}', [UjianController::class, 'simpan'])->name('ujian.simpan');
+
         Route::get('/penilaian', [DosenPenilaianController::class, 'index'])->name('penilaian.index');
         Route::get('/penilaian/{id}/nilai', [DosenPenilaianController::class, 'edit'])->name('penilaian.edit');
         Route::put('/penilaian/{id}', [DosenPenilaianController::class, 'simpan'])->name('penilaian.simpan');
@@ -136,6 +163,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
 
         Route::get('/penilaian', [PenilaianController::class, 'index'])->name('penilaian.index');
+
+        Route::get('/seminar', [SeminarController::class, 'index'])->name('seminar.index');
+        Route::post('/seminar', [SeminarController::class, 'store'])->name('seminar.store');
+        Route::delete('/seminar/{id}', [SeminarController::class, 'destroy'])->name('seminar.destroy');
 
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
         Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');

@@ -15,7 +15,7 @@ class PenempatanMagang extends Model
     protected $keyType = 'string';
     public $timestamps = false;
 
-    protected $fillable = ['id_mahasiswa', 'id_tempat', 'id_dosen_pembimbing', 'tanggal_mulai', 'tanggal_selesai', 'status_magang'];
+    protected $fillable = ['id_mahasiswa', 'id_tempat', 'id_dosen_pembimbing', 'id_dosen_penguji', 'tanggal_mulai', 'tanggal_selesai', 'status_magang'];
 
     protected function casts(): array
     {
@@ -59,5 +59,25 @@ class PenempatanMagang extends Model
     public function penilaian()
     {
         return $this->hasOne(Penilaian::class, 'id_penempatan');
+    }
+
+    public function dosenPenguji()
+    {
+        return $this->belongsTo(Dosen::class, 'id_dosen_penguji');
+    }
+
+    public function ujian()
+    {
+        return $this->hasOne(UjianPenguji::class, 'id_penempatan');
+    }
+
+    public function jadwalUjian()
+    {
+        return $this->hasOne(JadwalUjian::class, 'id_penempatan');
+    }
+
+    public function pendaftaranSeminar()
+    {
+        return $this->hasMany(PendaftaranSeminar::class, 'id_penempatan');
     }
 }

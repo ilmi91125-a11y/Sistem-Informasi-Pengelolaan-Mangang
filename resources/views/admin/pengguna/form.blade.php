@@ -84,13 +84,9 @@
             <div class="baris">
                 <div class="grup">
                     <label for="program_studi_kp">Program Studi yang Dipimpin</label>
-                    <input class="input" id="program_studi_kp" name="program_studi" maxlength="50" list="daftar-prodi"
-                           value="{{ old('program_studi', $kp?->program_studi) }}" placeholder="Contoh: Sistem Informasi">
-                    <datalist id="daftar-prodi">
-                        @foreach ($prodiList as $pr) <option value="{{ $pr }}"> @endforeach
-                    </datalist>
+                    @include('admin.pengguna._prodi', ['id' => 'program_studi_kp', 'terpilih' => old('program_studi', $kp?->program_studi)])
                     @error('program_studi') <div class="galat-field">{{ $message }}</div> @enderror
-                    <small>Harus sama persis dengan program studi mahasiswa agar Kaprodi menerima pengajuan mereka.</small>
+                    <small>Kaprodi hanya menerima pengajuan mahasiswa pada program studi yang sama.</small>
                 </div>
                 <div class="grup">
                     <label for="nidn_kp">NIDN (opsional)</label>
@@ -116,7 +112,7 @@
             </div>
             <div class="grup">
                 <label for="program_studi">Program Studi</label>
-                <input class="input" id="program_studi" name="program_studi" maxlength="50" value="{{ old('program_studi', $mhs?->program_studi) }}">
+                @include('admin.pengguna._prodi', ['id' => 'program_studi', 'terpilih' => old('program_studi', $mhs?->program_studi)])
                 @error('program_studi') <div class="galat-field">{{ $message }}</div> @enderror
             </div>
             <div class="grup">

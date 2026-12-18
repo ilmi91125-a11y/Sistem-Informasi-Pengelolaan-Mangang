@@ -13,6 +13,8 @@
     <div class="kartu-grid">
         <div class="kartu"><div class="label">Pengajuan Menunggu ACC</div><div class="angka">{{ $pengajuanMenunggu }}</div></div>
         <div class="kartu"><div class="label">Surat Konfirmasi Menunggu</div><div class="angka">{{ $konfirmasiMenunggu }}</div></div>
+        <div class="kartu"><div class="label">Pendaftaran Seminar Menunggu</div><div class="angka">{{ $seminarMenunggu }}</div></div>
+        <div class="kartu"><div class="label">Belum Ada Dosen Penguji</div><div class="angka">{{ $tanpaPenguji }}</div></div>
         <div class="kartu"><div class="label">Mahasiswa Prodi</div><div class="angka">{{ $totalMahasiswa }}</div></div>
         <div class="kartu"><div class="label">Sedang Kerja Praktik</div><div class="angka">{{ $sedangMagang }}</div></div>
     </div>
@@ -20,6 +22,8 @@
     <p>
         <a class="btn" href="{{ route('kaprodi.pengajuan.index') }}">ACC Pengajuan ({{ $pengajuanMenunggu }})</a>
         <a class="btn btn-abu" href="{{ route('kaprodi.konfirmasi.index') }}">Surat Konfirmasi ({{ $konfirmasiMenunggu }})</a>
+        <a class="btn btn-abu" href="{{ route('kaprodi.seminar.index') }}">Seminar ({{ $seminarMenunggu }})</a>
+        <a class="btn btn-abu" href="{{ route('kaprodi.pembimbing.index') }}">Pembimbing &amp; Penguji</a>
     </p>
 
     <div class="panel">
@@ -30,6 +34,8 @@
                 @unless ($n->sudah_dibaca) <span class="badge b-biru">Baru</span> @endunless
                 @if ($n->id_referensi && $n->jenis_notifikasi === 'Menunggu Kaprodi')
                     <a href="{{ route('kaprodi.pengajuan.show', $n->id_referensi) }}" style="font-size:13px">Buka</a>
+                @elseif ($n->id_referensi && $n->jenis_notifikasi === 'Seminar Baru')
+                    <a href="{{ route('kaprodi.seminar.show', $n->id_referensi) }}" style="font-size:13px">Buka</a>
                 @elseif ($n->id_referensi && $n->jenis_notifikasi === 'Konfirmasi Baru')
                     <a href="{{ route('kaprodi.konfirmasi.show', $n->id_referensi) }}" style="font-size:13px">Buka</a>
                 @endif

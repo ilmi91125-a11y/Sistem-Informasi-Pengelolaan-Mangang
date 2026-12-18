@@ -36,8 +36,8 @@ class RekapController extends Controller
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['NIM', 'Nama', 'Program Studi', 'Angkatan', 'Tempat Kerja Praktik', 'Mulai', 'Selesai',
-                           'Dosen Pembimbing', 'Status Kerja Praktik', 'Jumlah Bimbingan', 'Status Laporan',
-                           'Nilai Dosen', 'Nilai Instansi', 'Nilai Akhir'], ';');
+                           'Dosen Pembimbing', 'Dosen Penguji', 'Status Kerja Praktik', 'Jumlah Bimbingan', 'Status Laporan',
+                           'Nilai Instansi', 'Nilai Pembimbing', 'Nilai Penguji', 'Nilai Akhir'], ';');
 
             foreach ($daftar as $p) {
                 $m = $p->mahasiswa;
@@ -45,9 +45,10 @@ class RekapController extends Controller
                 fputcsv($out, [
                     $m?->nim, $m?->pengguna?->nama_lengkap, $m?->program_studi, $m?->angkatan,
                     $p->tempat?->nama_instansi, $p->tanggal_mulai?->format('d/m/Y'), $p->tanggal_selesai?->format('d/m/Y'),
-                    $p->dosenPembimbing?->pengguna?->nama_lengkap, $p->status_magang, $p->bimbingan_count,
+                    $p->dosenPembimbing?->pengguna?->nama_lengkap, $p->dosenPenguji?->pengguna?->nama_lengkap,
+                    $p->status_magang, $p->bimbingan_count,
                     $p->laporan->sortByDesc('tanggal_unggah')->first()?->status_laporan,
-                    $n?->nilai_dosen, $n?->nilai_instansi, $n?->nilai_akhir,
+                    $n?->nilai_instansi, $n?->nilai_dosen, $n?->nilai_penguji, $n?->nilai_akhir,
                 ], ';');
             }
             fclose($out);
@@ -67,7 +68,7 @@ class RekapController extends Controller
         }
 
         $daftar = PenempatanMagang::with([
-                'mahasiswa.pengguna', 'tempat', 'dosenPembimbing.pengguna', 'penilaian', 'laporan',
+                'mahasiswa.pengguna', 'tempat', 'dosenPembimbing.pengguna', 'dosenPenguji.pengguna', 'penilaian', 'laporan',
             ])
             ->withCount('bimbingan')
             ->when($f['status'] !== 'semua', fn ($q) => $q->where('status_magang', $f['status']))

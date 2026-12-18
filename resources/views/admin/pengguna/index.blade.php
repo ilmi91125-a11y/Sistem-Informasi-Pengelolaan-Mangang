@@ -10,7 +10,10 @@
             <a class="btn btn-kecil {{ $role === $r ? '' : 'btn-abu' }}"
                href="{{ route('admin.pengguna.index', ['role' => $r, 'q' => $q]) }}">{{ $r }} ({{ $jumlah[$r] ?? 0 }})</a>
         @endforeach
-        <a class="btn btn-kecil" style="margin-left:auto" href="{{ route('admin.pengguna.create') }}">+ Tambah Akun</a>
+        <span style="margin-left:auto;display:flex;gap:8px">
+            <a class="btn btn-kecil btn-abu" href="{{ route('admin.pengguna.impor') }}">Impor dari Excel</a>
+            <a class="btn btn-kecil" href="{{ route('admin.pengguna.create') }}">+ Tambah Akun</a>
+        </span>
     </div>
 
     <form method="GET" action="{{ route('admin.pengguna.index') }}" style="display:flex;gap:8px;margin-bottom:16px">

@@ -16,6 +16,23 @@
             </table>
         </div>
 
+        <div class="panel">
+            <h3>Ujian Laporan</h3>
+            <table class="rincian">
+                <tr><th>Dosen Penguji</th><td>{{ $penempatan->dosenPenguji?->pengguna?->nama_lengkap ?? 'Belum ditetapkan Kaprodi' }}</td></tr>
+                <tr><th>Jadwal Ujian</th>
+                    <td>@if ($penempatan->jadwalUjian)
+                            <strong>{{ $penempatan->jadwalUjian->ringkas }}</strong>
+                            @if ($penempatan->jadwalUjian->keterangan)
+                                <div style="white-space:pre-line;color:#4b5563;font-size:14px">{{ $penempatan->jadwalUjian->keterangan }}</div>
+                            @endif
+                        @else
+                            <span class="badge b-kuning">Belum dijadwalkan</span>
+                            <small style="color:#6b7280">Jadwal ditetapkan Kaprodi setelah Anda <a href="{{ route('mahasiswa.seminar.index') }}">mendaftar seminar</a>. Ujian dilaksanakan tatap muka.</small>
+                        @endif</td></tr>
+            </table>
+        </div>
+
         @if ($bolehUnggah)
             <div class="panel">
                 <h3>Unggah Laporan</h3>

@@ -15,13 +15,14 @@ class Penilaian extends Model
     protected $keyType = 'string';
     public $timestamps = false;
 
-    protected $fillable = ['id_penempatan', 'nilai_dosen', 'nilai_instansi', 'nilai_akhir', 'catatan', 'tanggal_input'];
+    protected $fillable = ['id_penempatan', 'nilai_dosen', 'nilai_instansi', 'nilai_penguji', 'nilai_akhir', 'catatan', 'tanggal_input'];
 
     protected function casts(): array
     {
         return [
             'nilai_dosen' => 'decimal:2',
             'nilai_instansi' => 'decimal:2',
+            'nilai_penguji' => 'decimal:2',
             'nilai_akhir' => 'decimal:2',
             'tanggal_input' => 'datetime',
         ];

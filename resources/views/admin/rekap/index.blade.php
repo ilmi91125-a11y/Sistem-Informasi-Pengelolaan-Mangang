@@ -36,7 +36,7 @@
         @else
             <div style="overflow-x:auto">
             <table>
-                <tr><th>NIM</th><th>Nama</th><th>Tempat</th><th>Periode</th><th>Pembimbing</th><th>Status</th>
+                <tr><th>NIM</th><th>Nama</th><th>Tempat</th><th>Periode</th><th>Pembimbing</th><th>Penguji</th><th>Status</th>
                     <th>Bimbingan</th><th>Laporan</th><th>Nilai Akhir</th></tr>
                 @foreach ($daftar as $p)
                     @php $laporan = $p->laporan->sortByDesc('tanggal_unggah')->first(); $akhir = $p->penilaian?->nilai_akhir; @endphp
@@ -46,6 +46,7 @@
                         <td>{{ $p->tempat?->nama_instansi }}</td>
                         <td style="white-space:nowrap">{{ $p->tanggal_mulai?->format('d/m/Y') }} - {{ $p->tanggal_selesai?->format('d/m/Y') }}</td>
                         <td>{{ $p->dosenPembimbing?->pengguna?->nama_lengkap ?? '-' }}</td>
+                        <td>{{ $p->dosenPenguji?->pengguna?->nama_lengkap ?? '-' }}</td>
                         <td>@include('partials.badge', ['status' => $p->status_magang])</td>
                         <td>{{ $p->bimbingan_count }}</td>
                         <td>@if ($laporan) @include('partials.badge', ['status' => $laporan->status_laporan]) @else - @endif</td>

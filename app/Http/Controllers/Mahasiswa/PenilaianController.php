@@ -17,7 +17,7 @@ class PenilaianController extends Controller
     {
         $mhs = $this->mhs($request);
 
-        $penempatan = PenempatanMagang::with(['tempat', 'dosenPembimbing.pengguna', 'penilaian'])
+        $penempatan = PenempatanMagang::with(['tempat', 'dosenPembimbing.pengguna', 'dosenPenguji.pengguna', 'penilaian'])
             ->where('id_mahasiswa', $mhs->id_mahasiswa)
             ->latest('created_at')->first();
 
@@ -27,8 +27,9 @@ class PenilaianController extends Controller
         return view('mahasiswa.penilaian.index', [
             'penempatan' => $penempatan,
             'nilai' => $penempatan?->penilaian,
-            'bobotDosen' => (int) (DosenPenilaian::BOBOT_DOSEN * 100),
-            'bobotInstansi' => (int) (DosenPenilaian::BOBOT_INSTANSI * 100),
+            'bobotInstansi' => (int) round(DosenPenilaian::BOBOT_INSTANSI * 100),
+            'bobotDosen' => (int) round(DosenPenilaian::BOBOT_DOSEN * 100),
+            'bobotPenguji' => (int) round(DosenPenilaian::BOBOT_PENGUJI * 100),
         ]);
     }
 }
